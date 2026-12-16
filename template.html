@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free BIR Toolkit for Owners and Accountants | TechNext</title>
+<meta name="description" content="Free BIR CAS and e-invoicing tools for owners, accountants and finance teams: guides, templates, checklists and short videos. No form, no sign-up.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Free BIR Toolkit for Owners and Accountants">
+<meta property="og:description" content="Guides, templates, checklists and short videos for BIR CAS and e-invoicing work. No form, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://technext.asia/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home-fx.css">
+<link rel="stylesheet" href="assets/css/bir-e-invoicing-fx.css">
+<link rel="stylesheet" href="assets/css/calm-gen.css">
+<link rel="stylesheet" href="assets/css/calm.css">
+<link rel="stylesheet" href="assets/css/calm-global.css">
+<link rel="stylesheet" href="assets/css/buttons.css">
+<style>
+/* ---- BIR Toolkit page (tk-*), on top of the live technext.asia CSS ---- */
+.header{visibility:visible!important;opacity:1!important;animation:none!important}
+main > section{content-visibility:visible!important}
+.tk-nav{display:flex;gap:4px;align-items:center;justify-self:center}
+.tk-nav a{font:600 .95rem/1 var(--font-body);color:var(--ink);padding:10px 12px;border-radius:var(--r-sm);text-decoration:none}
+.tk-nav a:hover{color:var(--blue);background:var(--blue-050)}
+@media (max-width:1000px){.tk-nav{display:none}}
+
+/* hero visual: the library window */
+.tk-lib{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-md);padding:18px 18px 16px;margin-top:8px}
+.tk-lib::before{content:"";position:absolute;inset:-40px -60px auto auto;width:280px;height:280px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(111,160,245,.35),transparent 65%)}
+.tk-lib-bar{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tk-dots{display:flex;gap:6px}.tk-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tk-dots i:nth-child(1){background:#F2A8A2}.tk-dots i:nth-child(2){background:#F4D58A}.tk-dots i:nth-child(3){background:#A8D8BC}
+.tk-lib-bar b{font:700 .95rem/1.2 var(--font-display);color:var(--ink)}
+.tk-lib-bar small{color:var(--muted);font-size:.82rem}
+.tk-lib-bar .bf-sample{margin-left:auto}
+.tk-search{display:flex;align-items:center;gap:8px;margin:14px 0 6px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.88rem;background:var(--alt)}
+.tk-search svg{width:16px;height:16px}
+.tk-rows{list-style:none;margin:0;padding:0}
+.tk-rows li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px dashed var(--line)}
+.tk-rows li:last-child{border-bottom:0}
+.tk-rows .tk-fi{width:24px;height:24px;color:var(--blue)}
+.tk-rows b{display:block;font:600 .93rem/1.3 var(--font-body);color:var(--ink)}
+.tk-rows small{color:var(--muted);font-size:.8rem}
+.tk-pill{font:600 .75rem/1 var(--font-body);padding:6px 9px;border-radius:999px;background:var(--blue-050);color:var(--blue-700);white-space:nowrap}
+.tk-pill--ok{background:var(--ok-050);color:var(--ok)}
+.tk-toast{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:.88rem;box-shadow:var(--shadow-blue)}
+.tk-toast svg{width:18px;height:18px;color:#8FE3B5;flex:none}
+.tk-toast span{opacity:.75;margin-left:auto;font-size:.8rem;white-space:nowrap}
+
+.tk-sub{margin:14px 0 0;color:var(--muted);font-size:.92rem;max-width:36em}
+
+/* section heads */
+.tk-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.tk-eyebrow{font:700 .78rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 12px}
+.tk-h2{font:800 clamp(1.8rem,1.2rem + 1.8vw,2.6rem)/1.1 var(--font-display);letter-spacing:-.03em;color:var(--ink);margin:0;max-width:16em;text-wrap:balance}
+.tk-h2 .hl{color:var(--blue)}
+.tk-lead{margin:12px 0 0;color:var(--body);font-size:1.05rem;line-height:1.6;max-width:38em}
+
+/* pack filter */
+.tk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tk-tab{font:600 .92rem/1 var(--font-body);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.tk-tab span{color:var(--muted);font-weight:500;margin-left:2px}
+.tk-tab:hover{border-color:var(--blue-300)}
+.tk-tab[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:var(--shadow-blue)}
+.tk-tab[aria-pressed="true"] span{color:rgba(255,255,255,.8)}
+.tk-tab:focus-visible{outline:3px solid var(--blue-300);outline-offset:2px}
+.tk-packnote{margin:-10px 0 22px;color:var(--muted);font-size:.92rem;min-height:1.4em}
+
+/* cards */
+.tk-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:1060px){.tk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tk-grid{grid-template-columns:minmax(0,1fr)}}
+.tk-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s,transform .2s}
+.tk-card:hover{border-color:var(--blue-100);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.tk-card[hidden]{display:none}
+.tk-card--ready{border-color:var(--blue-100);background:linear-gradient(180deg,#F7FAFF,#fff 60%)}
+.tk-card-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.tk-card-top .tk-fi{width:26px;height:26px;color:var(--blue)}
+.tk-no{font:700 .8rem/1 var(--font-display);color:var(--muted);letter-spacing:.04em}
+.tk-st{margin-left:auto;font:600 .75rem/1 var(--font-body);color:var(--muted);background:var(--alt);border:1px solid var(--line);padding:6px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tk-st svg{width:13px;height:13px}
+.tk-st--ok{color:var(--ok);background:var(--ok-050);border-color:transparent}
+.tk-card h3{font:700 1.12rem/1.3 var(--font-display);color:var(--ink);margin:0 0 8px;letter-spacing:-.01em}
+.tk-card p{margin:0;color:var(--body);font-size:.95rem;line-height:1.55}
+.tk-tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tk-tags li{font:600 .75rem/1 var(--font-body);color:var(--blue-700);background:var(--blue-050);padding:6px 8px;border-radius:6px}
+.tk-card .tk-for{margin-top:12px;font-size:.88rem;color:var(--body)}
+.tk-for span{color:var(--muted);margin-right:4px}
+.tk-card-act{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.tk-get{min-height:44px}
+.tk-soon{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--line);color:var(--muted);font:600 .9rem/1 var(--font-body)}
+.tk-talk{font-size:.9rem}
+
+/* steps + rules */
+.tk-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+@media (max-width:860px){.tk-steps{grid-template-columns:minmax(0,1fr)}}
+.tk-steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+.tk-steps li::before{counter-increment:s;content:"0" counter(s);display:block;font:800 .9rem/1 var(--font-display);color:var(--blue);margin-bottom:14px}
+.tk-steps b{display:block;font:700 1.1rem/1.3 var(--font-display);color:var(--ink);margin-bottom:6px}
+.tk-steps p{margin:0;color:var(--body);font-size:.95rem;line-height:1.55}
+.tk-rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+@media (max-width:760px){.tk-rules{grid-template-columns:minmax(0,1fr)}}
+.tk-rules li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);color:var(--body);font-size:.98rem;line-height:1.5}
+.tk-rules svg{width:20px;height:20px;color:var(--ok);flex:none;margin-top:2px}
+.tk-rules b{color:var(--ink)}
+
+/* faq */
+.tk-faq{max-width:860px}
+.tk-faq details{border-bottom:1px solid var(--line)}
+.tk-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:700 1.05rem/1.35 var(--font-display);color:var(--ink)}
+.tk-faq summary::-webkit-details-marker{display:none}
+.tk-faq summary::after{content:"+";font:500 1.4rem/1 var(--font-body);color:var(--blue)}
+.tk-faq details[open] summary::after{content:"\2212"}
+.tk-faq details p{margin:0 0 20px;color:var(--body);line-height:1.6;max-width:44em}
+
+.tk-reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease-out,transform .4s ease-out;transition-delay:calc(var(--i,0)*50ms)}
+.tk-reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.tk-reveal{opacity:1;transform:none;transition:none}.tk-card,.tk-card:hover{transition:none;transform:none}}
+</style>
+</head>
+<body class="fx-page bir-fx">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{{SITE}}" aria-label="TechNext home">
+      <img src="assets/img/logo-horizontal.png" alt="TechNext" width="170" height="34">
+    </a>
+    <nav class="tk-nav" aria-label="Primary">
+      <a href="{{SITE}}bir-cas">BIR CAS set-up</a>
+      <a href="{{SITE}}bir-e-invoicing">E-invoicing</a>
+      <a href="#toolkit">BIR Toolkit</a>
+      <a href="{{SITE}}blog">Compliance blog</a>
+      <a href="{{SITE}}company">About</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary hdr-contact" href="{{BOOK}}header" target="_blank" rel="noopener" data-cta="toolkit_header_book" aria-label="Talk to BIR Expert Adviser (opens the booking page)">{{CAL}}<span>Talk to BIR Expert Adviser</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="fx-hero bf-hero" aria-labelledby="tk-h1">
+  <div class="fx-field" aria-hidden="true"><i class="fx-orb fx-orb--a"></i><i class="fx-orb fx-orb--b"></i></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{SITE}}">Home</a><a href="{{SITE}}blog">Resources</a><span>BIR Toolkit</span></nav>
+    <div class="fx-hero-in bf-hero-in">
+      <div class="bf-copy">
+        <h1 id="tk-h1">The free BIR Toolkit for owners and accountants.</h1>
+        <p class="fx-lead">Guides, templates, checklists and short videos for <strong>BIR CAS and e-invoicing</strong> work, made by our BIR Compliance Expert. Open or download any of them: no form, no sign-up. When you want someone to look at your own set-up, talk to an adviser.</p>
+        <div class="bf-act">
+          <a class="btn btn-primary btn-lg" href="#toolkit">Browse the toolkit {{ARROW}}</a>
+          <a class="btn btn-ghost btn-lg" href="{{BOOK}}hero" target="_blank" rel="noopener" data-cta="toolkit_hero_book">Talk to BIR Expert Adviser</a>
+        </div>
+        <ul class="bf-chips" aria-label="Key facts">
+          <li>{{CHECK}}14 tools in 5 packs</li>
+          <li>{{CHECK}}No sign-up</li>
+          <li>{{CHECK}}Sample data only</li>
+        </ul>
+        <p class="tk-sub">Facts as of {{FACTS}}. For covered taxpayers, the BIR e-invoicing (EIS) deadline is 31 December 2026.</p>
+      </div>
+      <aside class="tk-lib" aria-label="Preview of the toolkit library">
+        <div class="tk-lib-bar"><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>BIR Toolkit</b><small>14 tools</small><span class="bf-sample">Sample data</span></div>
+        <div class="tk-search" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search 2307, SAWT, month-end…</div>
+        <ul class="tk-rows">
+          <li>{{PDF_ICON}}<div><b>BIR E-Invoicing Field Guide</b><small>PDF · 9 pages</small></div><span class="tk-pill tk-pill--ok">Ready</span></li>
+          <li>{{XLS_ICON}}<div><b>2307 vs SAWT Tie-out Workbook</b><small>Excel · Sheets</small></div><span class="tk-pill">Accountant</span></li>
+          <li>{{HTML_ICON}}<div><b>Coverage Self-Check</b><small>Online, 2 minutes</small></div><span class="tk-pill">Owner</span></li>
+          <li>{{VID_ICON}}<div><b>Walkthrough: one sale to BIR outputs</b><small>Video · about 8 min</small></div><span class="tk-pill">Finance team</span></li>
+        </ul>
+        <div class="tk-toast" role="presentation">{{CHECK}}Field Guide downloaded<span>no form needed</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="bf-glance-sec" aria-labelledby="tk-glance-h">
+  <div class="container">
+    <h2 class="sr-only" id="tk-glance-h">At a glance</h2>
+    <dl class="bf-glance">
+      <div><dt>In the toolkit</dt><dd>14 tools: guides, workbooks, checklists and videos</dd></div>
+      <div><dt>Formats</dt><dd>PDF, Excel and Google Sheets, online tools and video</dd></div>
+      <div><dt>To download</dt><dd>No form and no sign-up. Every tool is open</dd></div>
+      <div><dt>Data</dt><dd>Sample data only, never a real client's records</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section fx-sec" id="toolkit" aria-labelledby="tk-lib-h">
+  <div class="container">
+    <div class="tk-head">
+      <div>
+        <p class="tk-eyebrow">The library</p>
+        <h2 class="tk-h2" id="tk-lib-h">Pick your pack, then <span class="hl">open what you need.</span></h2>
+        <p class="tk-lead">Each pack groups the tools for one kind of reader. {{READY}} of 14 is ready today; the rest is being prepared and checked by our BIR Compliance Expert.</p>
+      </div>
+    </div>
+    <div class="tk-tabs" role="group" aria-label="Filter by pack">
+          {{TABS}}
+    </div>
+    <p class="tk-packnote" aria-live="polite" data-packnote>All 14 tools.</p>
+    <ul class="tk-grid" data-grid>{{CARDS}}
+    </ul>
+  </div>
+</section>
+
+<section class="section fx-sec fx-sec--alt" aria-labelledby="tk-how-h">
+  <div class="container">
+    <div class="tk-head"><div>
+      <p class="tk-eyebrow">How it works</p>
+      <h2 class="tk-h2" id="tk-how-h">Free to use, <span class="hl">no strings.</span></h2>
+    </div></div>
+    <ol class="tk-steps">
+      <li class="tk-reveal" style="--i:0"><b>Pick a pack</b><p>Accountant, owner, finance team, online seller or accounting firm. Or browse all 14.</p></li>
+      <li class="tk-reveal" style="--i:1"><b>Open or download</b><p>No form and no email needed. Templates also come as a Google Sheets copy you can keep.</p></li>
+      <li class="tk-reveal" style="--i:2"><b>Talk to an adviser when you are ready</b><p>Every tool ends with a link to a 15-minute call with our BIR Compliance Expert, on your own set-up.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section fx-sec" aria-labelledby="tk-rules-h">
+  <div class="container">
+    <div class="tk-head"><div>
+      <p class="tk-eyebrow">What every tool follows</p>
+      <h2 class="tk-h2" id="tk-rules-h">Plain, checked and <span class="hl">built on sample data.</span></h2>
+    </div></div>
+    <ul class="tk-rules">
+      <li>{{CHECK}}<span><b>Checked by our BIR Compliance Expert</b> before it goes in the library.</span></li>
+      <li>{{CHECK}}<span><b>A "facts as of" date</b> on every tool, so you know how current it is.</span></li>
+      <li>{{CHECK}}<span><b>Sample data only.</b> No real client names or records.</span></li>
+      <li>{{CHECK}}<span><b>"Likely", never a verdict.</b> Your accountant or RDO confirms whether you are covered.</span></li>
+      <li>{{CHECK}}<span><b>Plain English</b>, with the BIR terms explained where they first appear.</span></li>
+      <li>{{CHECK}}<span><b>Not from the BIR.</b> TechNext is not affiliated with the BIR or any government agency.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section fx-sec fx-sec--alt" aria-labelledby="tk-faq-h">
+  <div class="container">
+    <div class="tk-head"><div>
+      <p class="tk-eyebrow">Questions</p>
+      <h2 class="tk-h2" id="tk-faq-h">About the toolkit</h2>
+    </div></div>
+    <div class="tk-faq">
+      <details><summary>Is the toolkit really free?</summary><p>Yes. Every tool is free to open and download, with no form and no sign-up. If you want help with your own set-up, you can book a call with our BIR Compliance Expert.</p></details>
+      <details><summary>Do I need to give my email to download?</summary><p>No. We only count downloads anonymously, so we know which tools are useful. We never ask for your name, email or number to download.</p></details>
+      <details><summary>Will these tools tell me if my business is covered?</summary><p>They help you prepare and ask the right questions. The Coverage Self-Check gives "Likely covered", "Likely exempt" or "Not sure". Only your accountant or your RDO can confirm, so always get it in writing.</p></details>
+      <details><summary>Can I share the tools with my clients?</summary><p>Yes. Accounting firms are welcome to share any tool. The Accounting Firm Client Kit is made for exactly that: a briefing, a ready client email and the self-check link.</p></details>
+      <details><summary>Is TechNext part of the BIR?</summary><p>No. TechNext is not affiliated with, accredited by or acting for the BIR or any government agency. The tools are general information, not tax or legal advice.</p></details>
+      <details><summary>What happens on the adviser call?</summary><p>It is a 15-minute call on Google Meet with our BIR Compliance Expert. You tell us how you invoice and keep your books today, and we show you what to check first.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fx-close-sec">
+  <div class="container">
+    <div class="fx-close">
+      <div class="fx-close-glow" aria-hidden="true"></div>
+      <div>
+        <h2>Want a second pair of eyes on your own set-up?</h2>
+        <p>Book a 15-minute call with our BIR Compliance Expert. Bring the tool you used and your questions; we tell you what to check first.</p>
+      </div>
+      <div class="actions"><a class="btn btn-white btn-lg" href="{{BOOK}}close" target="_blank" rel="noopener" data-cta="toolkit_close_book">Talk to BIR Expert Adviser</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 TechNext Pte. Ltd. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="{{SITE}}bir-cas">BIR CAS set-up</a>
+      <a href="{{SITE}}bir-e-invoicing">E-invoicing (EIS)</a>
+      <a href="{{SITE}}blog">Compliance blog</a>
+      <a href="{{SITE}}company">About</a>
+      <a href="{{SITE}}privacy">Privacy Policy</a>
+      <a href="{{SITE}}terms">Terms of Service</a>
+    </nav>
+  </div>
+  <p class="container footer-legal">TechNext Pte. Ltd. (UEN 202699888G) is an Odoo Ready Partner in Singapore. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. Content on this page is general information, not tax or legal advice: confirm with your accountant or RDO. Odoo is a trademark of Odoo S.A.</p>
+</footer>
+
+<script>
+(function(){
+  // header turns white once the page scrolls (same as technext.asia)
+  var hd=document.querySelector('[data-header]');
+  function hs(){hd.classList.toggle('is-scrolled',scrollY>8)}
+  addEventListener('scroll',hs,{passive:true});hs();
+
+  // pack filter
+  var tabs=[].slice.call(document.querySelectorAll('.tk-tab')),
+      cards=[].slice.call(document.querySelectorAll('.tk-card')),
+      note=document.querySelector('[data-packnote]');
+  var NOTE={all:'All 14 tools.',accountant:'For accountants: sample reports, the 2307 tie-out, month-end close and BIR terms.',
+    owner:'For owners: the self-check, the field guide, provider quotes and three short videos.',
+    finance:'For finance teams: the team tracker, master data clean-up, month-end close and the walkthrough video.',
+    seller:'For online sellers: the self-check, marketplace payout recon and the field guide.',
+    firm:'For accounting firms: the client kit, BIR terms, sample reports, the 2307 tie-out and the masterclass.'};
+  function show(p){
+    tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t.dataset.pack===p))});
+    cards.forEach(function(c){c.hidden=!(p==='all'||c.dataset.packs.split(' ').indexOf(p)>-1)});
+    note.textContent=NOTE[p]||'';
+    if(history.replaceState)history.replaceState(null,'',p==='all'?location.pathname:'#pack-'+p);
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.pack)})});
+  var m=location.hash.match(/^#pack-(\w+)/); if(m&&NOTE[m[1]])show(m[1]);
+
+  // anonymous download count: ToolkitDownload (never a "Lead"); no personal data
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-item]'); if(!a)return;
+    var d={event:'ToolkitDownload',item:a.dataset.item};
+    (window.dataLayer=window.dataLayer||[]).push(d);
+    if(window.fbq)window.fbq('trackCustom','ToolkitDownload',{item:a.dataset.item});
+  });
+
+  // gentle reveal
+  var els=document.querySelectorAll('.tk-reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(x){x.classList.add('is-in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(x){io.observe(x)});
+})();
+</script>
+</body>
+</html>
