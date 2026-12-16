@@ -3,132 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free BIR Toolkit for Owners and Accountants | TechNext</title>
-<meta name="description" content="Free BIR CAS and e-invoicing tools for owners, accountants and finance teams: guides, templates, checklists and short videos. No form, no sign-up.">
+<meta name="color-scheme" content="light">
+<title>Free BIR Toolkit: 2307, SAWT, CAS and E-Invoicing Tools | TechNext</title>
+<meta name="description" content="Free BIR tools for owners, accountants and online sellers in the Philippines: 2307 vs SAWT tie-out, CAS sample reports, customer TIN clean-up, payout recon, e-invoicing self-check and more. No form, no sign-up.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Free BIR Toolkit for Owners and Accountants">
-<meta property="og:description" content="Guides, templates, checklists and short videos for BIR CAS and e-invoicing work. No form, no sign-up.">
+<meta property="og:title" content="Free BIR Toolkit: follow one sale to every BIR report">
+<meta property="og:description" content="Guides, workbooks and videos for the invoice, the books, month-end, 2307 and SAWT, and the SLSP. No form, no sign-up.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/cover/06.webp">
 <link rel="icon" href="https://technext.asia/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/home-fx.css">
-<link rel="stylesheet" href="assets/css/bir-e-invoicing-fx.css">
-<link rel="stylesheet" href="assets/css/calm-gen.css">
-<link rel="stylesheet" href="assets/css/calm.css">
-<link rel="stylesheet" href="assets/css/calm-global.css">
 <link rel="stylesheet" href="assets/css/buttons.css">
 <style>
-/* ---- BIR Toolkit page (tk-*), on top of the live technext.asia CSS ---- */
+/* ---- BIR Toolkit page, "follow one sale" (tk-*), on top of the live technext.asia site.css ---- */
 .header{visibility:visible!important;opacity:1!important;animation:none!important}
-main > section{content-visibility:visible!important}
+:root{--tk-muted:#62627A}
+::selection{background:var(--blue-100);color:var(--ink)}
+html{scrollbar-color:#C9D6EE #F3F6FB}
+:focus-visible{outline:3px solid var(--blue-300);outline-offset:3px;border-radius:6px}
 .tk-nav{display:flex;gap:4px;align-items:center;justify-self:center}
 .tk-nav a{font:600 .95rem/1 var(--font-body);color:var(--ink);padding:10px 12px;border-radius:var(--r-sm);text-decoration:none}
-.tk-nav a:hover{color:var(--blue);background:var(--blue-050)}
+.tk-nav a:hover,.tk-nav a[aria-current]{color:var(--blue);background:var(--blue-050)}
 @media (max-width:1000px){.tk-nav{display:none}}
+.hl{color:var(--blue)}
+.tk-h2{font:800 clamp(1.8rem,1.15rem + 2vw,2.7rem)/1.08 var(--font-display);letter-spacing:-.03em;color:var(--ink);margin:0;max-width:18em;text-wrap:balance}
+.tk-sub2{margin:14px 0 0;color:var(--body);font-size:1.06rem;line-height:1.6;max-width:40em}
 
-/* hero visual: the library window */
-.tk-lib{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-md);padding:18px 18px 16px;margin-top:8px}
-.tk-lib::before{content:"";position:absolute;inset:-40px -60px auto auto;width:280px;height:280px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(111,160,245,.35),transparent 65%)}
-.tk-lib-bar{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.tk-dots{display:flex;gap:6px}.tk-dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.tk-dots i:nth-child(1){background:#F2A8A2}.tk-dots i:nth-child(2){background:#F4D58A}.tk-dots i:nth-child(3){background:#A8D8BC}
-.tk-lib-bar b{font:700 .95rem/1.2 var(--font-display);color:var(--ink)}
-.tk-lib-bar small{color:var(--muted);font-size:.82rem}
-.tk-lib-bar .bf-sample{margin-left:auto}
-.tk-search{display:flex;align-items:center;gap:8px;margin:14px 0 6px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.88rem;background:var(--alt)}
-.tk-search svg{width:16px;height:16px}
-.tk-rows{list-style:none;margin:0;padding:0}
-.tk-rows li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px dashed var(--line)}
-.tk-rows li:last-child{border-bottom:0}
-.tk-rows .tk-fi{width:24px;height:24px;color:var(--blue)}
-.tk-rows b{display:block;font:600 .93rem/1.3 var(--font-body);color:var(--ink)}
-.tk-rows small{color:var(--muted);font-size:.8rem}
-.tk-pill{font:600 .75rem/1 var(--font-body);padding:6px 9px;border-radius:999px;background:var(--blue-050);color:var(--blue-700);white-space:nowrap}
-.tk-pill--ok{background:var(--ok-050);color:var(--ok)}
-.tk-toast{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:.88rem;box-shadow:var(--shadow-blue)}
-.tk-toast svg{width:18px;height:18px;color:#8FE3B5;flex:none}
-.tk-toast span{opacity:.75;margin-left:auto;font-size:.8rem;white-space:nowrap}
+/* ===== hero ===== */
+.tk-hero{position:relative;padding:56px 0 72px;overflow:hidden;
+  background:radial-gradient(900px 420px at 85% -10%,rgba(111,160,245,.22),transparent 70%),
+             radial-gradient(700px 380px at -5% 110%,rgba(49,103,202,.10),transparent 70%),
+             linear-gradient(180deg,#F7FAFF 0%,#fff 78%)}
+.tk-hero .container{position:relative}
+.tk-crumbs{display:flex;gap:8px;font-size:.88rem;color:var(--tk-muted);margin:0 0 22px}
+.tk-crumbs a{color:var(--tk-muted)}.tk-crumbs span::before{content:"/";margin-right:8px;color:var(--line)}
+.tk-hero-copy{max-width:780px}
+.tk-hero h1{font:800 clamp(2.3rem,1.3rem + 3.6vw,4.1rem)/1.02 var(--font-display);letter-spacing:-.04em;color:var(--ink);margin:0;text-wrap:balance}
+.tk-hero .tk-lede{font-size:clamp(1.05rem,1rem + .3vw,1.22rem);line-height:1.6;color:var(--body);margin:20px 0 0;max-width:36em}
+.tk-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tk-fine{margin:16px 0 0;color:var(--tk-muted);font-size:.9rem}
 
-.tk-sub{margin:14px 0 0;color:var(--muted);font-size:.92rem;max-width:36em}
+/* the sale trail */
+.tk-trail{position:relative;list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.tk-track{position:absolute;left:18px;right:calc((100% - 72px)/5 - 18px);top:17px;height:2px;background:repeating-linear-gradient(90deg,var(--blue-100) 0 8px,transparent 8px 14px);pointer-events:none}
+.tk-track i{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .85s cubic-bezier(.65,0,.35,1)}
+.tk-token{position:absolute;top:-38px;left:18px;z-index:3;transform:translateX(-18px);display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border-radius:999px;background:var(--blue);color:#fff;font:700 .78rem/1 var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(49,103,202,.9);transition:left .85s cubic-bezier(.65,0,.35,1),opacity .3s}
+.tk-token svg{width:13px;height:13px}
+.tk-token::after{content:"";position:absolute;left:12px;bottom:-5px;width:10px;height:10px;background:var(--blue);transform:rotate(45deg);border-radius:2px}
+.tk-st{position:relative;display:flex;flex-direction:column;min-width:0}
+.tk-st-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}
+.tk-st-n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--blue-100);color:var(--tk-muted);font:800 .95rem/1 var(--font-display);transition:background-color .3s,border-color .3s,color .3s;position:relative;z-index:2}
+.tk-st-head b{font:700 1.02rem/1.15 var(--font-display);color:var(--ink);letter-spacing:-.01em}
+.tk-doc{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;box-shadow:var(--shadow-sm);font-size:.82rem;line-height:1.35;color:var(--body);transform:translateY(8px);opacity:.55;transition:transform .5s var(--ease-out),opacity .5s,border-color .4s,box-shadow .5s;min-height:150px}
+.tk-doc-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 .8rem/1.2 var(--font-body);color:var(--ink);margin-bottom:10px}
+.tk-smp{font:600 .7rem/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--blue-700);background:var(--blue-050);padding:4px 6px;border-radius:5px}
+.tk-doc dl{margin:0;display:grid;gap:5px}
+.tk-doc dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.tk-doc dl div:last-child{border-bottom:0;padding-bottom:0}
+.tk-doc dt{color:var(--tk-muted);white-space:nowrap}
+.tk-doc dd{margin:0;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tk-doc dd.tot{color:var(--blue-700)}
+.tk-doc .who{font-size:.76rem;color:var(--tk-muted);margin:-4px 0 8px}
+.tk-pill{display:inline-flex;align-items:center;gap:4px;font:700 .72rem/1 var(--font-body);padding:5px 8px;border-radius:999px;background:var(--ok-050);color:var(--ok)}
+.tk-pill svg{width:12px;height:12px}
+.tk-lock{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--blue-050);color:var(--blue-700);font:700 .78rem/1.2 var(--font-body)}
+.tk-lock svg{width:16px;height:16px;flex:none}
+.tk-st-tools{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.tk-st-tools a{display:inline-flex;align-items:center;gap:6px;font:600 .86rem/1.3 var(--font-body);color:var(--blue);padding:4px 0}
+.tk-st-tools a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-300);flex:none}
+.tk-st.is-on .tk-st-n{background:var(--blue);border-color:var(--blue);color:#fff}
+.tk-st.is-on .tk-doc{transform:none;opacity:1;border-color:var(--blue-100);box-shadow:var(--shadow-md)}
+.tk-st.is-now .tk-doc{border-color:var(--blue-300);box-shadow:0 0 0 4px rgba(111,160,245,.18),var(--shadow-md)}
+.tk-doc .ln{opacity:0;transform:translateX(-4px);transition:opacity .35s,transform .35s}
+.tk-st.is-on .tk-doc .ln{opacity:1;transform:none}
+.tk-st.is-on .tk-doc .ln:nth-child(2){transition-delay:.12s}.tk-st.is-on .tk-doc .ln:nth-child(3){transition-delay:.24s}.tk-st.is-on .tk-doc .ln:nth-child(4){transition-delay:.36s}
+@media (max-width:1060px){
+  .tk-trail{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;margin-top:44px}
+  .tk-track,.tk-token{display:none}
+  .tk-st:last-child{grid-column:1 / -1}
+  .tk-doc{min-height:0}
+}
+@media (max-width:560px){.tk-trail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1 * 18px);padding:0 18px 10px 0;scrollbar-width:none}.tk-trail::-webkit-scrollbar{display:none}.tk-st{flex:0 0 82%;scroll-snap-align:start}.tk-st:last-child{grid-column:auto}}
 
-/* section heads */
-.tk-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.tk-eyebrow{font:700 .78rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 12px}
-.tk-h2{font:800 clamp(1.8rem,1.2rem + 1.8vw,2.6rem)/1.1 var(--font-display);letter-spacing:-.03em;color:var(--ink);margin:0;max-width:16em;text-wrap:balance}
-.tk-h2 .hl{color:var(--blue)}
-.tk-lead{margin:12px 0 0;color:var(--body);font-size:1.05rem;line-height:1.6;max-width:38em}
+/* ===== featured ===== */
+.tk-sec{padding:96px 0}
+.tk-sec--alt{background:linear-gradient(180deg,#F6F9FE,#fff)}
+.tk-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.tk-feat{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .3s,border-color .3s}
+.tk-feat:hover{box-shadow:var(--shadow-md);border-color:var(--blue-100)}
+.tk-feat--wide{grid-column:1 / -1;flex-direction:row}
+.tk-feat-art{position:relative;background:linear-gradient(160deg,#F2F6FD,#E4EDFB);overflow:hidden}
+.tk-feat--wide .tk-feat-art{flex:0 0 56%}
+.tk-cov{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10;transition:transform .8s var(--ease-out)}
+.tk-feat:hover .tk-cov{transform:scale(1.03)}
+.tk-feat-body{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
+.tk-feat--wide .tk-feat-body{padding:40px 44px;justify-content:center}
+.tk-kind{margin:0 0 10px;font:600 .8rem/1.3 var(--font-body);color:var(--tk-muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tk-feat h3{font:800 clamp(1.35rem,1.1rem + .9vw,1.9rem)/1.12 var(--font-display);letter-spacing:-.025em;color:var(--ink);margin:0}
+.tk-line{margin:10px 0 0;color:var(--body);line-height:1.55}
+.tk-pts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+.tk-pts li{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:.95rem;line-height:1.45}
+.tk-pts svg{width:18px;height:18px;color:var(--ok);flex:none;margin-top:2px}
+.tk-act{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.tk-alts{display:inline-flex;flex-wrap:wrap;gap:4px 18px}
+.tk-alt{font:600 .9rem/1.2 var(--font-body);color:var(--blue);background:none;border:0;padding:8px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.tk-alt:hover{color:var(--blue-700);text-decoration:underline;text-underline-offset:4px}
+.tk-alt .ic{width:16px;height:16px}
+@media (max-width:900px){.tk-feats{grid-template-columns:minmax(0,1fr)}.tk-feat--wide{flex-direction:column}.tk-feat--wide .tk-feat-body{padding:28px 26px 30px}}
 
-/* pack filter */
-.tk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.tk-tab{font:600 .92rem/1 var(--font-body);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.tk-tab span{color:var(--muted);font-weight:500;margin-left:2px}
-.tk-tab:hover{border-color:var(--blue-300)}
-.tk-tab[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:var(--shadow-blue)}
+/* ===== library ===== */
+.tk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;position:sticky;top:calc(var(--header-h) + 8px);z-index:20;padding:8px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.2) blur(8px);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;box-shadow:var(--shadow-sm)}
+.tk-tab{font:600 .9rem/1 var(--font-body);color:var(--ink);background:transparent;border:1px solid transparent;border-radius:999px;padding:10px 15px;cursor:pointer;transition:background-color .15s,color .15s}
+.tk-tab span{color:var(--tk-muted);font-weight:500;margin-left:3px;font-variant-numeric:tabular-nums}
+.tk-tab:hover{background:var(--blue-050)}
+.tk-tab[aria-pressed="true"]{background:var(--blue);color:#fff}
 .tk-tab[aria-pressed="true"] span{color:rgba(255,255,255,.8)}
-.tk-tab:focus-visible{outline:3px solid var(--blue-300);outline-offset:2px}
-.tk-packnote{margin:-10px 0 22px;color:var(--muted);font-size:.92rem;min-height:1.4em}
+@media (max-width:760px){.tk-tabs{border-radius:16px;width:auto;position:static;box-shadow:none}}
+.tk-review{margin:16px 0 0;font-size:.9rem;color:var(--tk-muted);display:flex;gap:8px;align-items:center}
+.tk-review::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+.tk-review:empty{display:none}
+.tk-group{margin-top:56px}
+.tk-group[hidden]{display:none}
+.tk-group-head{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:6px 40px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tk-group-head h3{font:800 1.3rem/1.2 var(--font-display);letter-spacing:-.02em;color:var(--ink);margin:0}
+.tk-group-head p{margin:0;color:var(--body);font-size:.97rem}
+@media (max-width:760px){.tk-group-head{grid-template-columns:minmax(0,1fr)}}
+.tk-rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.tk-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.tk-row[hidden]{display:none}
+.tk-row-art{border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#F2F6FD,#E4EDFB);aspect-ratio:16/10;box-shadow:0 1px 2px rgba(31,31,61,.05)}
+.tk-thumb{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.tk-row:hover .tk-thumb{transform:scale(1.05)}
+.tk-row h4{font:700 1.12rem/1.25 var(--font-display);letter-spacing:-.015em;color:var(--ink);margin:0}
+.tk-row .tk-line{font-size:.94rem;margin-top:6px}
+.tk-row .tk-act{padding-top:14px}
+.tk-row .btn{height:40px;padding:0 15px;font-size:.9rem;border-radius:10px}
+.tk-ok{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-weight:600}
+.tk-ok svg{width:14px;height:14px}
+@media (max-width:1060px){.tk-rows{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.tk-row{grid-template-columns:minmax(0,1fr);gap:14px}}
+.tk-empty{margin:40px 0 0;color:var(--tk-muted)}
 
-/* cards */
-.tk-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media (max-width:1060px){.tk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.tk-grid{grid-template-columns:minmax(0,1fr)}}
-.tk-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s,transform .2s}
-.tk-card:hover{border-color:var(--blue-100);box-shadow:var(--shadow-md);transform:translateY(-2px)}
-.tk-card[hidden]{display:none}
-.tk-card--ready{border-color:var(--blue-100);background:linear-gradient(180deg,#F7FAFF,#fff 60%)}
-.tk-card-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.tk-card-top .tk-fi{width:26px;height:26px;color:var(--blue)}
-.tk-no{font:700 .8rem/1 var(--font-display);color:var(--muted);letter-spacing:.04em}
-.tk-st{margin-left:auto;font:600 .75rem/1 var(--font-body);color:var(--muted);background:var(--alt);border:1px solid var(--line);padding:6px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.tk-st svg{width:13px;height:13px}
-.tk-st--draft{color:var(--amber);background:var(--amber-050);border-color:transparent}
-.tk-st--ok{color:var(--ok);background:var(--ok-050);border-color:transparent}
-.tk-card h3{font:700 1.12rem/1.3 var(--font-display);color:var(--ink);margin:0 0 8px;letter-spacing:-.01em}
-.tk-card p{margin:0;color:var(--body);font-size:.95rem;line-height:1.55}
-.tk-tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.tk-tags li{font:600 .75rem/1 var(--font-body);color:var(--blue-700);background:var(--blue-050);padding:6px 8px;border-radius:6px}
-.tk-card .tk-for{margin-top:12px;font-size:.88rem;color:var(--body)}
-.tk-for span{color:var(--muted);margin-right:4px}
-.tk-card-act{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.tk-get{min-height:44px}
-.tk-soon{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--line);color:var(--muted);font:600 .9rem/1 var(--font-body)}
-.tk-talk{font-size:.9rem}
-.tk-alts{display:flex;flex-wrap:wrap;gap:4px 16px;width:100%}
-.tk-alt{font:600 .88rem/1.2 var(--font-body);color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:8px 0}
-.tk-alt:hover{text-decoration:underline}
-.tk-alt .ic{width:15px;height:15px}
-
-/* steps + rules */
-.tk-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
-@media (max-width:860px){.tk-steps{grid-template-columns:minmax(0,1fr)}}
-.tk-steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
-.tk-steps li::before{counter-increment:s;content:"0" counter(s);display:block;font:800 .9rem/1 var(--font-display);color:var(--blue);margin-bottom:14px}
-.tk-steps b{display:block;font:700 1.1rem/1.3 var(--font-display);color:var(--ink);margin-bottom:6px}
-.tk-steps p{margin:0;color:var(--body);font-size:.95rem;line-height:1.55}
-.tk-rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
-@media (max-width:760px){.tk-rules{grid-template-columns:minmax(0,1fr)}}
-.tk-rules li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);color:var(--body);font-size:.98rem;line-height:1.5}
-.tk-rules svg{width:20px;height:20px;color:var(--ok);flex:none;margin-top:2px}
-.tk-rules b{color:var(--ink)}
-
-/* faq */
-.tk-faq{max-width:860px}
+/* ===== close + faq ===== */
+.tk-close{position:relative;overflow:hidden;border-radius:28px;padding:56px clamp(24px,5vw,64px);color:#fff;
+  background:radial-gradient(600px 300px at 90% 0%,rgba(111,160,245,.3),transparent 70%),linear-gradient(135deg,#2B5DBD,#1E4691);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;box-shadow:0 30px 60px -36px rgba(30,70,145,.8)}
+.tk-close h2{font:800 clamp(1.6rem,1.1rem + 1.6vw,2.4rem)/1.1 var(--font-display);letter-spacing:-.03em;margin:0;color:#fff;max-width:18em;text-wrap:balance}
+.tk-close p{margin:12px 0 0;color:#DCE6FA;max-width:38em;line-height:1.6}
+.tk-close .btn-white .ic{width:18px;height:18px}
+@media (max-width:760px){.tk-close{grid-template-columns:minmax(0,1fr)}}
+.tk-faq{max-width:860px;margin-top:28px}
 .tk-faq details{border-bottom:1px solid var(--line)}
 .tk-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:700 1.05rem/1.35 var(--font-display);color:var(--ink)}
 .tk-faq summary::-webkit-details-marker{display:none}
-.tk-faq summary::after{content:"+";font:500 1.4rem/1 var(--font-body);color:var(--blue)}
-.tk-faq details[open] summary::after{content:"\2212"}
+.tk-faq summary::after{content:"+";font:500 1.4rem/1 var(--font-body);color:var(--blue);transition:transform .25s var(--ease-out)}
+.tk-faq details[open] summary::after{transform:rotate(45deg)}
 .tk-faq details p{margin:0 0 20px;color:var(--body);line-height:1.6;max-width:44em}
 
-.tk-reveal{opacity:0;transform:translateY(14px);transition:opacity .4s ease-out,transform .4s ease-out;transition-delay:calc(var(--i,0)*50ms)}
-.tk-reveal.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.tk-reveal{opacity:1;transform:none;transition:none}.tk-card,.tk-card:hover{transition:none;transform:none}}
+/* ===== look-inside viewer ===== */
+.tk-dlg{width:min(1100px,94vw);max-height:92vh;padding:0;border:0;border-radius:20px;box-shadow:0 40px 90px -30px rgba(31,31,61,.55);background:#fff;overflow:hidden}
+.tk-dlg::backdrop{background:rgba(31,31,61,.45);backdrop-filter:blur(4px)}
+.tk-dlg[open]{display:flex;flex-direction:column;animation:tkpop .32s var(--ease-out)}
+@keyframes tkpop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.tk-dlg-head{display:flex;align-items:center;gap:12px;padding:16px 18px 14px 22px;border-bottom:1px solid var(--line)}
+.tk-dlg-head b{font:700 1.02rem/1.3 var(--font-display);color:var(--ink);flex:1;min-width:0}
+.tk-dlg-head small{color:var(--tk-muted);font-variant-numeric:tabular-nums}
+.tk-ibtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tk-ibtn:hover{background:var(--blue-050);color:var(--blue)}
+.tk-ibtn:disabled{opacity:.35;cursor:default;background:#fff}
+.tk-ibtn[hidden]{display:none}
+.tk-ibtn svg{width:18px;height:18px}
+.tk-dlg-body{flex:1;min-height:0;overflow:auto;background:#EEF2F8;padding:20px;display:grid;place-items:start center}
+.tk-dlg-body img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 12px 30px -16px rgba(31,31,61,.35);background:#fff}
+.tk-dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:.9rem;color:var(--body)}
+.tk-dlg-foot span:last-child{white-space:nowrap;color:var(--tk-muted)}
+@media (max-width:560px){.tk-dlg-body{place-items:start;padding:12px}.tk-dlg-body img.is-wide{max-width:none;width:820px}.tk-dlg-head{padding:12px 12px 12px 16px}}
+
+@media (prefers-reduced-motion:reduce){
+  .tk-doc,.tk-doc .ln,.tk-track i,.tk-token,.tk-cov,.tk-thumb{transition:none!important}
+  .tk-dlg[open]{animation:none}
+}
 </style>
 </head>
-<body class="fx-page bir-fx">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header" data-header>
   <div class="container header-inner">
@@ -138,287 +198,331 @@ main > section{content-visibility:visible!important}
     <nav class="tk-nav" aria-label="Primary">
       <a href="https://technext.asia/bir-cas">BIR CAS set-up</a>
       <a href="https://technext.asia/bir-e-invoicing">E-invoicing</a>
-      <a href="#toolkit">BIR Toolkit</a>
+      <a href="#library" aria-current="page">BIR Toolkit</a>
       <a href="https://technext.asia/blog">Compliance blog</a>
       <a href="https://technext.asia/company">About</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-primary hdr-contact" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=header" target="_blank" rel="noopener" data-cta="toolkit_header_book" aria-label="Talk to BIR Expert Adviser (opens the booking page)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4H3z" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Talk to BIR Expert Adviser</span></a>
+      <a class="btn btn-primary hdr-contact" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=header" target="_blank" rel="noopener" data-cta="toolkit_header_book" aria-label="Talk to BIR Expert Adviser (opens the booking page)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Talk to BIR Expert Adviser</span></a>
     </div>
   </div>
 </header>
 
 <main id="main">
-<section class="fx-hero bf-hero" aria-labelledby="tk-h1">
-  <div class="fx-field" aria-hidden="true"><i class="fx-orb fx-orb--a"></i><i class="fx-orb fx-orb--b"></i></div>
+<section class="tk-hero" aria-labelledby="tk-h1">
   <div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://technext.asia/">Home</a><a href="https://technext.asia/blog">Resources</a><span>BIR Toolkit</span></nav>
-    <div class="fx-hero-in bf-hero-in">
-      <div class="bf-copy">
-        <h1 id="tk-h1">The free BIR Toolkit for owners and accountants.</h1>
-        <p class="fx-lead">Guides, templates, checklists and short videos for <strong>BIR CAS and e-invoicing</strong> work, made by our BIR Compliance Expert. Open or download any of them: no form, no sign-up. When you want someone to look at your own set-up, talk to an adviser.</p>
-        <div class="bf-act">
-          <a class="btn btn-primary btn-lg" href="#toolkit">Browse the toolkit <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          <a class="btn btn-ghost btn-lg" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=hero" target="_blank" rel="noopener" data-cta="toolkit_hero_book">Talk to BIR Expert Adviser</a>
+    <nav class="tk-crumbs" aria-label="Breadcrumb"><a href="https://technext.asia/">Home</a><span>Free BIR Toolkit</span></nav>
+    <div class="tk-hero-copy">
+      <h1 id="tk-h1">Follow one sale to <span class="hl">every BIR report</span> it touches.</h1>
+      <p class="tk-lede">Free guides, workbooks and videos for each step: the invoice, the books, the month-end close, the 2307 and SAWT, and the SLSP. Open or download any of them. No form, no sign-up.</p>
+      <div class="tk-cta">
+        <a class="btn btn-primary btn-lg" href="#library">Get the free tools <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14"/><path d="m6 12 6 6 6-6"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=hero" target="_blank" rel="noopener" data-cta="toolkit_hero_book">Talk to BIR Expert Adviser</a>
+      </div>
+      <p class="tk-fine">For covered taxpayers, the BIR EIS (E-Invoicing) Deadline is 31 December 2026.</p>
+    </div>
+
+    <ol class="tk-trail" data-trail aria-label="One sample sale, step by step">
+      <li class="tk-track" aria-hidden="true"><i data-fill></i></li>
+      <li class="tk-token" aria-hidden="true" data-token><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16l-3-2-3 2-2-2-2 2-3-2-3 2z"/></svg>&#8369;112,000.00</li>
+
+      <li class="tk-st" data-st>
+        <div class="tk-st-head"><span class="tk-st-n">1</span><b>The invoice</b></div>
+        <div class="tk-doc">
+          <div class="tk-doc-t">Sales invoice<span class="tk-smp">Sample</span></div>
+          <p class="who">INV/2026/00184 · Sample Buyer Inc.<br>TIN 000-987-654-00000</p>
+          <dl><div class="ln"><dt>Net</dt><dd>&#8369;100,000.00</dd></div><div class="ln"><dt>VAT 12%</dt><dd>&#8369;12,000.00</dd></div><div class="ln"><dt>Total</dt><dd class="tot">&#8369;112,000.00</dd></div></dl>
         </div>
-        <ul class="bf-chips" aria-label="Key facts">
-          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>14 tools in 5 packs</li>
-          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No sign-up</li>
-          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sample data only</li>
-        </ul>
-        <p class="tk-sub">Facts as of 16 December 2026. For covered taxpayers, the BIR e-invoicing (EIS) deadline is 31 December 2026.</p>
-      </div>
-      <aside class="tk-lib" aria-label="Preview of the toolkit library">
-        <div class="tk-lib-bar"><span class="tk-dots" aria-hidden="true"><i></i><i></i><i></i></span><b>BIR Toolkit</b><small>14 tools</small><span class="bf-sample">Sample data</span></div>
-        <div class="tk-search" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search 2307, SAWT, month-end…</div>
-        <ul class="tk-rows">
-          <li><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg><div><b>BIR E-Invoicing Field Guide</b><small>PDF · 9 pages</small></div><span class="tk-pill">Owner</span></li>
-          <li><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><div><b>2307 vs SAWT Tie-out Workbook</b><small>Excel</small></div><span class="tk-pill">Accountant</span></li>
-          <li><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m9 10-2 2 2 2M15 10l2 2-2 2"/></svg><div><b>Coverage Self-Check</b><small>Online, 1 minute</small></div><span class="tk-pill">Owner</span></li>
-          <li><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><div><b>Walkthrough: one sale to BIR outputs</b><small>Video · about 6 min</small></div><span class="tk-pill">Finance team</span></li>
-        </ul>
-        <div class="tk-toast" role="presentation"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Field Guide downloaded<span>no form needed</span></div>
-      </aside>
-    </div>
-  </div>
-</section>
+        <ul class="tk-st-tools"><li><a href="#tool-02">Coverage Self-Check</a></li><li><a href="#tool-04">Customer clean-up</a></li><li><a href="#tool-01">Field Guide</a></li></ul>
+      </li>
 
-<section class="bf-glance-sec" aria-labelledby="tk-glance-h">
-  <div class="container">
-    <h2 class="sr-only" id="tk-glance-h">At a glance</h2>
-    <dl class="bf-glance">
-      <div><dt>In the toolkit</dt><dd>14 tools: guides, workbooks, checklists and videos</dd></div>
-      <div><dt>Formats</dt><dd>PDF, Excel and Google Sheets, online tools and video</dd></div>
-      <div><dt>To download</dt><dd>No form and no sign-up. Every tool is open</dd></div>
-      <div><dt>Data</dt><dd>Sample data only, never a real client's records</dd></div>
-    </dl>
-  </div>
-</section>
+      <li class="tk-st" data-st>
+        <div class="tk-st-head"><span class="tk-st-n">2</span><b>The books</b></div>
+        <div class="tk-doc">
+          <div class="tk-doc-t">Sales journal<span class="tk-smp">Sample</span></div>
+          <dl><div class="ln"><dt>Receivable Dr</dt><dd>112,000.00</dd></div><div class="ln"><dt>Sales Cr</dt><dd>100,000.00</dd></div><div class="ln"><dt>Output VAT Cr</dt><dd>12,000.00</dd></div></dl>
+          <p class="tk-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Posted once, never retyped</p>
+        </div>
+        <ul class="tk-st-tools"><li><a href="#tool-05">CAS Sample Reports</a></li><li><a href="#tool-12">Walkthrough video</a></li></ul>
+      </li>
 
-<section class="section fx-sec" id="toolkit" aria-labelledby="tk-lib-h">
-  <div class="container">
-    <div class="tk-head">
-      <div>
-        <p class="tk-eyebrow">The library</p>
-        <h2 class="tk-h2" id="tk-lib-h">Pick your pack, then <span class="hl">open what you need.</span></h2>
-        <p class="tk-lead">Each pack groups the tools for one kind of reader. All 14 are ready to use. Every tool is checked by our BIR Compliance Expert before release.</p>
-      </div>
-    </div>
-    <div class="tk-tabs" role="group" aria-label="Filter by pack">
-          <button type="button" class="tk-tab" aria-pressed="true" data-pack="all">All 14</button>
-          <button type="button" class="tk-tab" aria-pressed="false" data-pack="accountant">Accountant <span>4</span></button>
-          <button type="button" class="tk-tab" aria-pressed="false" data-pack="owner">Owner <span>4</span></button>
-          <button type="button" class="tk-tab" aria-pressed="false" data-pack="finance">Finance team <span>4</span></button>
-          <button type="button" class="tk-tab" aria-pressed="false" data-pack="seller">Online seller <span>3</span></button>
-          <button type="button" class="tk-tab" aria-pressed="false" data-pack="firm">Accounting firm <span>5</span></button>
-    </div>
-    <p class="tk-packnote" aria-live="polite" data-packnote>All 14 tools.</p>
-    <ul class="tk-grid" data-grid>
-        <li class="tk-card tk-card--ready" data-packs="accountant firm" style="--i:0">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg><span class="tk-no">05</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>BIR CAS Sample Reports Pack</h3>
-          <p>Books of accounts, 2307, SLSP and SAWT, each annotated so you can see what the BIR looks for. Sample data only.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>PDF</li></ul>
-          <p class="tk-for"><span>For</span> Accountants</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/05-technext-bir-cas-sample-reports.pdf" download data-item="05-cas-sample-reports">Download PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=05-cas-sample-reports" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="accountant firm" style="--i:1">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="tk-no">06</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>2307 vs SAWT Tie-out Workbook</h3>
-          <p>Match the certificates you received against your SAWT and see which ones are still missing, per customer.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>Excel</li></ul>
-          <p class="tk-for"><span>For</span> Accountants</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/06-technext-2307-sawt-tie-out.xlsx" download data-item="06-2307-sawt-tie-out">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=06-2307-sawt-tie-out" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="owner seller" style="--i:2">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg><span class="tk-no">01</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>BIR E-Invoicing Field Guide</h3>
-          <p>Who is covered, common myths, 8 checks on your system and the questions to ask e-invoicing providers. 9 pages.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>PDF</li></ul>
-          <p class="tk-for"><span>For</span> Owners, finance teams</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/01-technext-bir-e-invoicing-field-guide.pdf" download data-item="01-field-guide">Download PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=01-field-guide" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="owner seller" style="--i:3">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m9 10-2 2 2 2M15 10l2 2-2 2"/></svg><span class="tk-no">02</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Coverage Self-Check</h3>
-          <p>A few yes or no questions. You get Likely covered, Likely exempt or Not sure, then confirm with your RDO in writing.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>HTML</li></ul>
-          <p class="tk-for"><span>For</span> Owners, online sellers</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="tools/02-coverage-self-check.html" target="_blank" rel="noopener" data-item="02-coverage-self-check">Start the self-check <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=02-coverage-self-check" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="accountant firm" style="--i:4">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m9 10-2 2 2 2M15 10l2 2-2 2"/></svg><span class="tk-no">10</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>BIR Terms in Plain English</h3>
-          <p>CAS, CBA, EIS, ESP, 2307, SLSP, SAWT and more, each explained in one or two plain sentences.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>HTML</li><li>PDF</li></ul>
-          <p class="tk-for"><span>For</span> Everyone</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="tools/10-bir-terms.html" target="_blank" rel="noopener" data-item="10-bir-terms">Open online <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/10-technext-bir-terms.pdf" download data-item="10-bir-terms">PDF version <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a></span>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=10-bir-terms" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="finance" style="--i:5">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="tk-no">03</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>8-Check Team Tracker</h3>
-          <p>One row per check, with an owner, a status and a due date, so the whole team can see what is left.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>Excel</li></ul>
-          <p class="tk-for"><span>For</span> Finance teams</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/03-technext-8-check-team-tracker.xlsx" download data-item="03-8-check-tracker">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=03-8-check-tracker" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="finance" style="--i:6">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="tk-no">04</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Customer Master Data Clean-up</h3>
-          <p>Flags wrong TINs, missing branch codes, incomplete addresses and duplicate customers before they reach an invoice.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>Excel</li></ul>
-          <p class="tk-for"><span>For</span> Finance staff</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/04-technext-customer-master-data-clean-up.xlsx" download data-item="04-master-data-clean-up">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=04-master-data-clean-up" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="accountant finance" style="--i:7">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg><span class="tk-no">07</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Month-End Close Checklist</h3>
-          <p>The close and lock steps in order, from bank reconciliation to locking the period.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>PDF</li><li>Excel</li></ul>
-          <p class="tk-for"><span>For</span> Finance teams</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/07-technext-month-end-close-checklist.pdf" download data-item="07-month-end-close">Download PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/07-technext-month-end-close-checklist.xlsx" download data-item="07-month-end-close">Excel version <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a></span>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=07-month-end-close" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="seller" style="--i:8">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="tk-no">08</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Marketplace Payout Recon</h3>
-          <p>Reconcile Shopee, Lazada and TikTok Shop payouts: fees, vouchers and withheld tax against your sales.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>Excel</li></ul>
-          <p class="tk-for"><span>For</span> Online sellers</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/08-technext-marketplace-payout-recon.xlsx" download data-item="08-marketplace-payout-recon">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=08-marketplace-payout-recon" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="owner" style="--i:9">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span class="tk-no">09</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Provider Quote Comparison</h3>
-          <p>Put up to 3 quotes side by side against the same 7 questions before you choose a provider.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>Excel</li></ul>
-          <p class="tk-for"><span>For</span> Owners</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/09-technext-provider-quote-comparison.xlsx" download data-item="09-provider-quote-comparison">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=09-provider-quote-comparison" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="owner" style="--i:10">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span class="tk-no">11</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>E-invoicing in 3 minutes</h3>
-          <p>Three short videos: what changes, who is covered and what to check first.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>Video</li></ul>
-          <p class="tk-for"><span>For</span> Owners</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/11-technext-e-invoicing-in-3-minutes-1-what-changes.mp4" target="_blank" rel="noopener" data-item="11-e-invoicing-in-3-minutes">Watch 1: What changes <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/11-technext-e-invoicing-in-3-minutes-2-who-is-covered.mp4" target="_blank" rel="noopener" data-item="11-e-invoicing-in-3-minutes">2: Who is covered <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><a class="tk-alt" href="assets/files/11-technext-e-invoicing-in-3-minutes-3-what-to-check-first.mp4" target="_blank" rel="noopener" data-item="11-e-invoicing-in-3-minutes">3: What to check first <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a></span>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=11-e-invoicing-in-3-minutes" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="finance" style="--i:11">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span class="tk-no">12</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Walkthrough: one sale to BIR outputs</h3>
-          <p>About 6 minutes following one sale from the invoice to the books, the 2307, the SAWT and the SLSP. Sample data.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>Video</li></ul>
-          <p class="tk-for"><span>For</span> Finance teams</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/12-technext-walkthrough-one-sale-to-bir-outputs.mp4" target="_blank" rel="noopener" data-item="12-walkthrough-one-sale">Watch the video <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=12-walkthrough-one-sale" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="firm" style="--i:12">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg><span class="tk-no">13</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Masterclass: BIR CAS and e-invoicing from one set of books</h3>
-          <p>The 30-minute session as slides and a full speaker script. The recording follows.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>PDF</li></ul>
-          <p class="tk-for"><span>For</span> Finance teams, accounting firms</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/13-technext-masterclass-slides.pdf" download data-item="13-masterclass">Slides PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/13-technext-masterclass-script.pdf" download data-item="13-masterclass">Speaker script <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a></span>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=13-masterclass" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-        <li class="tk-card tk-card--ready" data-packs="firm" style="--i:13">
-          <div class="tk-card-top"><svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg><span class="tk-no">14</span><span class="tk-st tk-st--draft">Draft, expert check pending</span></div>
-          <h3>Accounting Firm Client Kit</h3>
-          <p>A briefing PDF, a ready client email and the self-check link, for firms to send to their clients.</p>
-          <ul class="tk-tags" aria-label="Formats"><li>PDF</li><li>Email</li></ul>
-          <p class="tk-for"><span>For</span> Accounting firms</p>
-          <div class="tk-card-act"><a class="btn btn-primary tk-get" href="assets/files/14-technext-accounting-firm-client-kit.zip" download data-item="14-accounting-firm-client-kit">Download the kit (ZIP) <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/14-technext-accounting-firm-client-briefing.pdf" download data-item="14-accounting-firm-client-kit">Briefing PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a></span>
-            <a class="btn-link tk-talk" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=14-accounting-firm-client-kit" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
-        </li>
-    </ul>
-  </div>
-</section>
+      <li class="tk-st" data-st>
+        <div class="tk-st-head"><span class="tk-st-n">3</span><b>Month-end</b></div>
+        <div class="tk-doc">
+          <div class="tk-doc-t">October 2026 close<span class="tk-smp">Sample</span></div>
+          <dl><div class="ln"><dt>Bank reconciled</dt><dd><span class="tk-pill">Done</span></dd></div><div class="ln"><dt>VAT reviewed</dt><dd><span class="tk-pill">Done</span></dd></div><div class="ln"><dt>Trial balance</dt><dd><span class="tk-pill">Done</span></dd></div></dl>
+          <p class="tk-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Period locked</p>
+        </div>
+        <ul class="tk-st-tools"><li><a href="#tool-07">Month-End Close Checklist</a></li></ul>
+      </li>
 
-<section class="section fx-sec fx-sec--alt" aria-labelledby="tk-how-h">
-  <div class="container">
-    <div class="tk-head"><div>
-      <p class="tk-eyebrow">How it works</p>
-      <h2 class="tk-h2" id="tk-how-h">Free to use, <span class="hl">no strings.</span></h2>
-    </div></div>
-    <ol class="tk-steps">
-      <li class="tk-reveal" style="--i:0"><b>Pick a pack</b><p>Accountant, owner, finance team, online seller or accounting firm. Or browse all 14.</p></li>
-      <li class="tk-reveal" style="--i:1"><b>Open or download</b><p>No form and no email needed. Workbooks open in Excel or Google Sheets.</p></li>
-      <li class="tk-reveal" style="--i:2"><b>Talk to an adviser when you are ready</b><p>Every tool ends with a link to a 15-minute call with our BIR Compliance Expert, on your own set-up.</p></li>
+      <li class="tk-st" data-st>
+        <div class="tk-st-head"><span class="tk-st-n">4</span><b>2307 and SAWT</b></div>
+        <div class="tk-doc">
+          <div class="tk-doc-t">Tie-out, Q4 2026<span class="tk-smp">Sample</span></div>
+          <p class="who">Withheld by Sample Buyer Inc.</p>
+          <dl><div class="ln"><dt>2307 received</dt><dd>&#8369;2,000.00</dd></div><div class="ln"><dt>SAWT line</dt><dd>&#8369;2,000.00</dd></div><div class="ln"><dt>Status</dt><dd><span class="tk-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Matched</span></dd></div></dl>
+        </div>
+        <ul class="tk-st-tools"><li><a href="#tool-06">2307 vs SAWT Tie-out</a></li><li><a href="#tool-08">Marketplace Payout Recon</a></li></ul>
+      </li>
+
+      <li class="tk-st" data-st>
+        <div class="tk-st-head"><span class="tk-st-n">5</span><b>The SLSP</b></div>
+        <div class="tk-doc">
+          <div class="tk-doc-t">Summary list of sales<span class="tk-smp">Sample</span></div>
+          <p class="who">Sample Buyer Inc. · 000-987-654-00000</p>
+          <dl><div class="ln"><dt>Taxable sales</dt><dd>&#8369;100,000.00</dd></div><div class="ln"><dt>Output VAT</dt><dd>&#8369;12,000.00</dd></div><div class="ln"><dt>Same as books</dt><dd><span class="tk-pill">Yes</span></dd></div></dl>
+        </div>
+        <ul class="tk-st-tools"><li><a href="#tool-05">CAS Sample Reports</a></li><li><a href="#tool-10">BIR Terms</a></li></ul>
+      </li>
     </ol>
   </div>
 </section>
 
-<section class="section fx-sec" aria-labelledby="tk-rules-h">
+<section class="tk-sec tk-sec--alt" aria-labelledby="tk-feat-h">
   <div class="container">
-    <div class="tk-head"><div>
-      <p class="tk-eyebrow">What every tool follows</p>
-      <h2 class="tk-h2" id="tk-rules-h">Plain, checked and <span class="hl">built on sample data.</span></h2>
-    </div></div>
-    <ul class="tk-rules">
-      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Checked by our BIR Compliance Expert</b> before it goes in the library.</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A "facts as of" date</b> on every tool, so you know how current it is.</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Sample data only.</b> No real client names or records.</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>"Likely", never a verdict.</b> Your accountant or RDO confirms whether you are covered.</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Plain English</b>, with the BIR terms explained where they first appear.</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Not from the BIR.</b> TechNext is not affiliated with the BIR or any government agency.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section fx-sec fx-sec--alt" aria-labelledby="tk-faq-h">
-  <div class="container">
-    <div class="tk-head"><div>
-      <p class="tk-eyebrow">Questions</p>
-      <h2 class="tk-h2" id="tk-faq-h">About the toolkit</h2>
-    </div></div>
-    <div class="tk-faq">
-      <details><summary>Is the toolkit really free?</summary><p>Yes. Every tool is free to open and download, with no form and no sign-up. If you want help with your own set-up, you can book a call with our BIR Compliance Expert.</p></details>
-      <details><summary>Do I need to give my email to download?</summary><p>No. We only count downloads anonymously, so we know which tools are useful. We never ask for your name, email or number to download.</p></details>
-      <details><summary>Will these tools tell me if my business is covered?</summary><p>They help you prepare and ask the right questions. The Coverage Self-Check gives "Likely covered", "Likely exempt" or "Not sure". Only your accountant or your RDO can confirm, so always get it in writing.</p></details>
-      <details><summary>Can I share the tools with my clients?</summary><p>Yes. Accounting firms are welcome to share any tool. The Accounting Firm Client Kit is made for exactly that: a briefing, a ready client email and the self-check link.</p></details>
-      <details><summary>Is TechNext part of the BIR?</summary><p>No. TechNext is not affiliated with, accredited by or acting for the BIR or any government agency. The tools are general information, not tax or legal advice.</p></details>
-      <details><summary>What happens on the adviser call?</summary><p>It is a 15-minute call on Google Meet with our BIR Compliance Expert. You tell us how you invoice and keep your books today, and we show you what to check first.</p></details>
+    <h2 class="tk-h2" id="tk-feat-h">Start with the three tools <span class="hl">finance teams open first.</span></h2>
+    <p class="tk-sub2">A workbook that ties your 2307s to your SAWT, a full set of annotated sample BIR reports, and a one-minute check on whether e-invoicing covers you.</p>
+    <div class="tk-feats">
+      <article class="tk-feat tk-feat--wide" id="tool-06">
+        <div class="tk-feat-art"><img class="tk-cov" src="assets/img/cover/06.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+        <div class="tk-feat-body">
+          <p class="tk-kind">Workbook · Excel · 5 sheets · 46 KB</p>
+          <h3>2307 vs SAWT Tie-out</h3>
+          <p class="tk-line">Match the 2307s you received against your SAWT, per customer and quarter, and list the missing certificates.</p>
+          <ul class="tk-pts"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Paste the 2307s you received and your SAWT lines</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Each customer and quarter shows Matched, Amount differs, Missing certificate or Not in SAWT</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A chase list of the certificates still missing</span></li></ul>
+          <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/06-technext-2307-sawt-tie-out.xlsx" download data-item="06-2307-sawt-tie-out" data-where="featured">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="06"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+        </div>
+      </article>
+      <article class="tk-feat" id="tool-05">
+        <div class="tk-feat-art"><img class="tk-cov" src="assets/img/cover/05.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+        <div class="tk-feat-body">
+          <p class="tk-kind">Guide · PDF · 10 pages · 795 KB</p>
+          <h3>BIR CAS Sample Reports Pack</h3>
+          <p class="tk-line">Annotated sample journals, ledger, 2307 data, SLSP and SAWT, with what to check on every page.</p>
+          <ul class="tk-pts"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sales, purchase and general journals, and the general ledger</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>2307 data, the SLSP sales side and the SAWT, each annotated</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A short What to check list on every page</span></li></ul>
+          <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/05-technext-bir-cas-sample-reports.pdf" download data-item="05-cas-sample-reports" data-where="featured">Download PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="05"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+        </div>
+      </article>
+      <article class="tk-feat" id="tool-02">
+        <div class="tk-feat-art"><img class="tk-cov" src="assets/img/cover/02.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+        <div class="tk-feat-body">
+          <p class="tk-kind">Online tool · Online · opens in your browser</p>
+          <h3>Coverage Self-Check</h3>
+          <p class="tk-line">Four questions, about a minute. You get Likely covered, Likely exempt or Not sure, then confirm with your RDO.</p>
+          <ul class="tk-pts"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Four yes or no questions</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Likely covered, Likely exempt or Not sure, with the reason</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nothing is sent anywhere, and there is no form</span></li></ul>
+          <div class="tk-act"><a class="btn btn-primary tk-get" href="tools/02-coverage-self-check.html" target="_blank" rel="noopener" data-item="02-coverage-self-check" data-where="featured">Start the self-check <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="02"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="fx-close-sec">
+<section class="tk-sec" id="library" aria-labelledby="tk-lib-h">
   <div class="container">
-    <div class="fx-close">
-      <div class="fx-close-glow" aria-hidden="true"></div>
+    <h2 class="tk-h2" id="tk-lib-h">All 14 tools, <span class="hl">in the order a sale meets them.</span></h2>
+    <p class="tk-sub2">Pick who you are to narrow the list, or read it top to bottom.</p>
+    <div class="tk-tabs" role="group" aria-label="Show tools for">
+        <button type="button" class="tk-tab" aria-pressed="true" data-role="all">Everything <span>14</span></button>
+        <button type="button" class="tk-tab" aria-pressed="false" data-role="owner">Owners <span>5</span></button>
+        <button type="button" class="tk-tab" aria-pressed="false" data-role="accountant">Accountants <span>6</span></button>
+        <button type="button" class="tk-tab" aria-pressed="false" data-role="finance">Finance teams <span>7</span></button>
+        <button type="button" class="tk-tab" aria-pressed="false" data-role="seller">Online sellers <span>3</span></button>
+        <button type="button" class="tk-tab" aria-pressed="false" data-role="firm">Accounting firms <span>5</span></button>
+    </div>
+    <p class="tk-review">Every tool is in its final check by our BIR Compliance Expert. Facts as of 16 December 2026.</p>
+    <div data-lib>
+      <section class="tk-group" data-group="invoice" aria-labelledby="g-invoice">
+        <header class="tk-group-head"><h3 id="g-invoice">Before and at the invoice</h3><p>Know if e-invoicing covers you, pick a provider and fix customer records before they reach an invoice.</p></header>
+        <ul class="tk-rows">
+        <li class="tk-row" data-roles="owner seller">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/02.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Online tool · Online · opens in your browser</p>
+            <h4>Coverage Self-Check</h4>
+            <p class="tk-line">Four questions, about a minute. You get Likely covered, Likely exempt or Not sure, then confirm with your RDO.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="tools/02-coverage-self-check.html" target="_blank" rel="noopener" data-item="02-coverage-self-check" data-where="library">Start the self-check <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="02"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="owner seller finance" id="tool-01">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/01.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Guide · PDF · 9 pages · 5.2 MB</p>
+            <h4>BIR E-Invoicing Field Guide</h4>
+            <p class="tk-line">Who is likely covered, four myths, 8 checks on your system and 7 questions to ask any provider.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/01-technext-bir-e-invoicing-field-guide.pdf" download data-item="01-field-guide" data-where="library">Download PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="01"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="finance accountant" id="tool-04">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/04.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Workbook · Excel · 3 sheets · 100 KB</p>
+            <h4>Customer Master Data Clean-up</h4>
+            <p class="tk-line">Flags missing or badly formatted TINs, missing branch codes, thin addresses and duplicates across up to 500 customers.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/04-technext-customer-master-data-clean-up.xlsx" download data-item="04-master-data-clean-up" data-where="library">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="04"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="owner" id="tool-09">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/09.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Workbook · Excel · 2 sheets · 11 KB</p>
+            <h4>Provider Quote Comparison</h4>
+            <p class="tk-line">Score up to three e-invoicing quotes against the same seven questions before you sign anything.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/09-technext-provider-quote-comparison.xlsx" download data-item="09-provider-quote-comparison" data-where="library">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="09"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="finance" id="tool-03">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/03.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Workbook · Excel · 3 sheets · 13 KB</p>
+            <h4>8-Check Team Tracker</h4>
+            <p class="tk-line">The 8 checks as a team sheet: an owner, a status and a due date per check, with overdue flags.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/03-technext-8-check-team-tracker.xlsx" download data-item="03-8-check-tracker" data-where="library">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="03"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="owner" id="tool-11">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/11.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Video · Video · 3 clips · 3 min</p>
+            <h4>E-invoicing in 3 minutes</h4>
+            <p class="tk-line">Three short videos: what changes, who is covered and what to check first.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/11-technext-e-invoicing-in-3-minutes-1-what-changes.mp4" target="_blank" rel="noopener" data-item="11-e-invoicing-in-3-minutes" data-where="library">Watch 1: What changes <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/11-technext-e-invoicing-in-3-minutes-2-who-is-covered.mp4" target="_blank" rel="noopener" data-item="11-e-invoicing-in-3-minutes" data-where="library">2: Who is covered <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><a class="tk-alt" href="assets/files/11-technext-e-invoicing-in-3-minutes-3-what-to-check-first.mp4" target="_blank" rel="noopener" data-item="11-e-invoicing-in-3-minutes" data-where="library">3: What to check first <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a></span></div>
+          </div>
+        </li>
+        </ul>
+      </section>
+      <section class="tk-group" data-group="books" aria-labelledby="g-books">
+        <header class="tk-group-head"><h3 id="g-books">In the books</h3><p>What a clean set of books and BIR reports looks like, and the words you will meet on the way.</p></header>
+        <ul class="tk-rows">
+        <li class="tk-row" data-roles="accountant firm">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/05.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Guide · PDF · 10 pages · 795 KB</p>
+            <h4>BIR CAS Sample Reports Pack</h4>
+            <p class="tk-line">Annotated sample journals, ledger, 2307 data, SLSP and SAWT, with what to check on every page.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/05-technext-bir-cas-sample-reports.pdf" download data-item="05-cas-sample-reports" data-where="library">Download PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="05"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="finance accountant" id="tool-12">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/12.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Video · Video · 6 min</p>
+            <h4>Walkthrough: one sale to BIR outputs</h4>
+            <p class="tk-line">One sale followed from the invoice to the books, the 2307, the SAWT and the SLSP.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/12-technext-walkthrough-one-sale-to-bir-outputs.mp4" target="_blank" rel="noopener" data-item="12-walkthrough-one-sale" data-where="library">Watch the video <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="12"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="accountant firm owner" id="tool-10">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/10.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Guide · Online + PDF · 38 terms</p>
+            <h4>BIR Terms in Plain English</h4>
+            <p class="tk-line">38 terms, from 2306 to TIN, each in one or two plain sentences. Searchable online.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="tools/10-bir-terms.html" target="_blank" rel="noopener" data-item="10-bir-terms" data-where="library">Open online <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/10-technext-bir-terms.pdf" download data-item="10-bir-terms" data-where="library">PDF version <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><button type="button" class="tk-alt tk-peek" data-peek="10"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        </ul>
+      </section>
+      <section class="tk-group" data-group="close" aria-labelledby="g-close">
+        <header class="tk-group-head"><h3 id="g-close">At month-end</h3><p>Close and lock each month so the numbers behind every report stop moving.</p></header>
+        <ul class="tk-rows">
+        <li class="tk-row" data-roles="accountant finance" id="tool-07">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/07.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Workbook · PDF + Excel · 3 pages · 317 KB</p>
+            <h4>Month-End Close Checklist</h4>
+            <p class="tk-line">Ten close steps in order, from bank reconciliation to locking the period, with a year view and a close log.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/07-technext-month-end-close-checklist.pdf" download data-item="07-month-end-close" data-where="library">Download PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/07-technext-month-end-close-checklist.xlsx" download data-item="07-month-end-close" data-where="library">Excel version <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><button type="button" class="tk-alt tk-peek" data-peek="07"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        </ul>
+      </section>
+      <section class="tk-group" data-group="quarter" aria-labelledby="g-quarter">
+        <header class="tk-group-head"><h3 id="g-quarter">At the quarter: 2307, SAWT and payouts</h3><p>Tie the tax your customers withheld to your SAWT, and your marketplace payouts to your sales.</p></header>
+        <ul class="tk-rows">
+        <li class="tk-row" data-roles="accountant firm finance">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/06.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Workbook · Excel · 5 sheets · 46 KB</p>
+            <h4>2307 vs SAWT Tie-out</h4>
+            <p class="tk-line">Match the 2307s you received against your SAWT, per customer and quarter, and list the missing certificates.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/06-technext-2307-sawt-tie-out.xlsx" download data-item="06-2307-sawt-tie-out" data-where="library">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="06"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="seller" id="tool-08">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/08.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Workbook · Excel · 7 sheets · 37 KB</p>
+            <h4>Marketplace Payout Recon</h4>
+            <p class="tk-line">Reconcile each platform&#x27;s payouts against gross sales, fees, vouchers and bank deposits, month by month.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/08-technext-marketplace-payout-recon.xlsx" download data-item="08-marketplace-payout-recon" data-where="library">Download Excel <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><button type="button" class="tk-alt tk-peek" data-peek="08"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        </ul>
+      </section>
+      <section class="tk-group" data-group="firm" aria-labelledby="g-firm">
+        <header class="tk-group-head"><h3 id="g-firm">For accounting firms</h3><p>Ready-made material to brief clients, and the full session behind the toolkit.</p></header>
+        <ul class="tk-rows">
+        <li class="tk-row" data-roles="firm" id="tool-14">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/14.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Kit · ZIP · PDF + email · 311 KB</p>
+            <h4>Accounting Firm Client Kit</h4>
+            <p class="tk-line">A briefing PDF, a ready client email and the self-check link, for firms to send to their clients.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/14-technext-accounting-firm-client-kit.zip" download data-item="14-accounting-firm-client-kit" data-where="library">Download the kit (ZIP) <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/14-technext-accounting-firm-client-briefing.pdf" download data-item="14-accounting-firm-client-kit" data-where="library">Briefing PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><button type="button" class="tk-alt tk-peek" data-peek="14"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        <li class="tk-row" data-roles="firm finance" id="tool-13">
+          <div class="tk-row-art"><img class="tk-thumb" src="assets/img/cover/13.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div>
+          <div class="tk-row-body">
+            <p class="tk-kind">Guide · PDF · 23 pages · 2.0 MB</p>
+            <h4>Masterclass: BIR CAS and e-invoicing from one set of books</h4>
+            <p class="tk-line">The 30-minute session as slides and the full speaker script. The recording follows.</p>
+            <div class="tk-act"><a class="btn btn-primary tk-get" href="assets/files/13-technext-masterclass-slides.pdf" download data-item="13-masterclass" data-where="library">Slides PDF <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><span class="tk-alts"><a class="tk-alt" href="assets/files/13-technext-masterclass-script.pdf" download data-item="13-masterclass" data-where="library">Speaker script <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a><button type="button" class="tk-alt tk-peek" data-peek="13"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Look inside</button></span></div>
+          </div>
+        </li>
+        </ul>
+      </section>
+    </div>
+    <p class="tk-empty" data-empty hidden>No tools for this group yet.</p>
+  </div>
+</section>
+
+<section class="tk-sec" style="padding-top:0" aria-labelledby="tk-close-h">
+  <div class="container">
+    <div class="tk-close">
       <div>
-        <h2>Want a second pair of eyes on your own set-up?</h2>
-        <p>Book a 15-minute call with our BIR Compliance Expert. Bring the tool you used and your questions; we tell you what to check first.</p>
+        <h2 id="tk-close-h">Want someone to look at your own set-up?</h2>
+        <p>Book 15 minutes online with our BIR Compliance Expert. Bring the tool you used and your questions, and we tell you what to check first.</p>
       </div>
-      <div class="actions"><a class="btn btn-white btn-lg" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=close" target="_blank" rel="noopener" data-cta="toolkit_close_book">Talk to BIR Expert Adviser</a></div>
+      <a class="btn btn-white btn-lg" href="https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content=close" target="_blank" rel="noopener" data-cta="toolkit_close_book">Talk to BIR Expert Adviser <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="tk-sec tk-sec--alt" aria-labelledby="tk-faq-h">
+  <div class="container">
+    <h2 class="tk-h2" id="tk-faq-h">Questions about the toolkit</h2>
+    <div class="tk-faq">
+      <details><summary>Is it really free, with no sign-up?</summary><p>Yes. Every tool opens or downloads straight away. We count downloads anonymously so we know which tools help; we never ask for your name, email or number.</p></details>
+      <details><summary>Do the workbooks work in Google Sheets?</summary><p>Yes. They use plain formulas (no macros), so they open in Excel and Google Sheets. Each one has a Start here sheet and sample rows you clear before adding your own.</p></details>
+      <details><summary>Will a tool tell me if my business is covered?</summary><p>The Coverage Self-Check gives Likely covered, Likely exempt or Not sure. Only your accountant or your RDO can confirm, so always get it in writing.</p></details>
+      <details><summary>Can my accounting firm share these with clients?</summary><p>Yes. Firms are welcome to share any tool. The Accounting Firm Client Kit is made for exactly that.</p></details>
+      <details><summary>Is TechNext part of the BIR?</summary><p>No. TechNext is not affiliated with, accredited by or acting for the BIR or any government agency. The tools are general information, not tax or legal advice.</p></details>
+      <details><summary>What happens on the adviser call?</summary><p>A 15-minute online call with our BIR Compliance Expert. You tell us how you invoice and keep your books today, and we show you what to check first.</p></details>
     </div>
   </div>
 </section>
 </main>
+
+<dialog class="tk-dlg" data-dlg aria-labelledby="tk-dlg-t">
+  <div class="tk-dlg-head"><b id="tk-dlg-t" data-dlg-title></b><small data-dlg-count></small>
+    <button type="button" class="tk-ibtn" data-dlg-prev aria-label="Previous image"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="tk-ibtn" data-dlg-next aria-label="Next image"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button type="button" class="tk-ibtn" data-dlg-close aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="tk-dlg-body"><img data-dlg-img alt=""></div>
+  <div class="tk-dlg-foot"><span data-dlg-cap></span><span>Sample data only</span></div>
+</dialog>
 
 <footer class="footer">
   <div class="container footer-inner">
@@ -432,47 +536,87 @@ main > section{content-visibility:visible!important}
       <a href="https://technext.asia/terms">Terms of Service</a>
     </nav>
   </div>
-  <p class="container footer-legal">TechNext Pte. Ltd. (UEN 202699888G) is an Odoo Ready Partner in Singapore. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. Content on this page is general information, not tax or legal advice: confirm with your accountant or RDO. Odoo is a trademark of Odoo S.A.</p>
+  <p class="container footer-legal">TechNext Pte. Ltd. (UEN 202699888G) is an Odoo Ready Partner in Singapore. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. Content on this page is general information, not tax or legal advice: confirm with your accountant or RDO. Facts as of 16 December 2026. Sample data only. Odoo is a trademark of Odoo S.A.</p>
 </footer>
 
 <script>
 (function(){
+  var DATA={"img": {"01": [{"src": "assets/img/pv/01-p1.webp", "cap": "Cover"}, {"src": "assets/img/pv/01-p5.webp", "cap": "8 checks on your system"}], "02": [{"src": "assets/img/pv/02-tool.webp", "cap": "The first question"}], "03": [{"src": "assets/img/pv/03-sheet.webp", "cap": "Tracker sheet, sample data"}], "04": [{"src": "assets/img/pv/04-sheet.webp", "cap": "Customers sheet with its checks, sample data"}], "05": [{"src": "assets/img/pv/05-p3.webp", "cap": "Sales journal, annotated"}, {"src": "assets/img/pv/05-p7.webp", "cap": "2307 data"}, {"src": "assets/img/pv/05-p1.webp", "cap": "Cover"}], "06": [{"src": "assets/img/pv/06-sheet.webp", "cap": "Tie-out sheet, recalculated with the sample data"}], "07": [{"src": "assets/img/pv/07-p1.webp", "cap": "Checklist, page 1"}, {"src": "assets/img/pv/07-xlsx-sheet.webp", "cap": "Close log in the Excel version"}], "08": [{"src": "assets/img/pv/08-sheet.webp", "cap": "Recon sheet, sample data"}], "09": [{"src": "assets/img/pv/09-sheet.webp", "cap": "Compare sheet, sample quotes"}], "10": [{"src": "assets/img/pv/10-tool.webp", "cap": "Online glossary"}, {"src": "assets/img/pv/10-p1.webp", "cap": "PDF version"}], "12": [{"src": "assets/img/pv/12-frame.webp", "cap": "A frame from the video"}], "13": [{"src": "assets/img/pv/13-p1.webp", "cap": "Slide 1"}, {"src": "assets/img/pv/13-p11.webp", "cap": "One sale, traced end to end"}], "14": [{"src": "assets/img/pv/14-p1.webp", "cap": "Client briefing, page 1"}, {"src": "assets/img/pv/14-p4.webp", "cap": "8 checks for the client"}]}, "title": {"02": "Coverage Self-Check", "01": "BIR E-Invoicing Field Guide", "04": "Customer Master Data Clean-up", "09": "Provider Quote Comparison", "03": "8-Check Team Tracker", "11": "E-invoicing in 3 minutes", "05": "BIR CAS Sample Reports Pack", "12": "Walkthrough: one sale to BIR outputs", "10": "BIR Terms in Plain English", "07": "Month-End Close Checklist", "06": "2307 vs SAWT Tie-out", "08": "Marketplace Payout Recon", "14": "Accounting Firm Client Kit", "13": "Masterclass: BIR CAS and e-invoicing from one set of books"}};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // header turns white once the page scrolls (same as technext.asia)
   var hd=document.querySelector('[data-header]');
   function hs(){hd.classList.toggle('is-scrolled',scrollY>8)}
   addEventListener('scroll',hs,{passive:true});hs();
 
-  // pack filter
-  var tabs=[].slice.call(document.querySelectorAll('.tk-tab')),
-      cards=[].slice.call(document.querySelectorAll('.tk-card')),
-      note=document.querySelector('[data-packnote]');
-  var NOTE={all:'All 14 tools.',accountant:'For accountants: sample reports, the 2307 tie-out, month-end close and BIR terms.',
-    owner:'For owners: the self-check, the field guide, provider quotes and three short videos.',
-    finance:'For finance teams: the team tracker, master data clean-up, month-end close and the walkthrough video.',
-    seller:'For online sellers: the self-check, marketplace payout recon and the field guide.',
-    firm:'For accounting firms: the client kit, BIR terms, sample reports, the 2307 tie-out and the masterclass.'};
-  function show(p){
-    tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t.dataset.pack===p))});
-    cards.forEach(function(c){c.hidden=!(p==='all'||c.dataset.packs.split(' ').indexOf(p)>-1)});
-    note.textContent=NOTE[p]||'';
-    if(history.replaceState)history.replaceState(null,'',p==='all'?location.pathname:'#pack-'+p);
+  // the sale trail: the sale moves station to station, each document fills in
+  var sts=[].slice.call(document.querySelectorAll('[data-st]')),
+      tok=document.querySelector('[data-token]'), fill=document.querySelector('[data-fill]');
+  function at(i){
+    sts.forEach(function(s,k){s.classList.toggle('is-on',k<=i);s.classList.toggle('is-now',k===i)});
+    var pct=sts.length>1?i/(sts.length-1):0;
+    if(tok)tok.style.left='calc(18px + '+i+' * ((100% - 72px) / 5 + 18px))';
+    if(fill)fill.style.transform='scaleX('+pct+')';
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.pack)})});
-  var m=location.hash.match(/^#pack-(\w+)/); if(m&&NOTE[m[1]])show(m[1]);
+  var played=false;
+  function playTrail(){
+    if(played)return;played=true;
+    if(reduce){at(sts.length-1);sts[sts.length-1].classList.remove('is-now');return}
+    var i=0;at(0);
+    var t=setInterval(function(){i++;if(i>=sts.length){clearInterval(t);sts[sts.length-1].classList.remove('is-now');return}at(i)},1100);
+  }
+  var trail=document.querySelector('[data-trail]');
+  if('IntersectionObserver' in window){
+    var tio=new IntersectionObserver(function(en){if(en[0].isIntersecting){tio.disconnect();setTimeout(playTrail,350)}},{threshold:.2});
+    tio.observe(trail);
+  } else playTrail();
+  // failsafe: never leave the trail undrawn
+  setTimeout(function(){if(!played){played=true;at(sts.length-1);sts[sts.length-1].classList.remove('is-now')}},4000);
+
+  // role filter
+  var tabs=[].slice.call(document.querySelectorAll('.tk-tab')),
+      rows=[].slice.call(document.querySelectorAll('.tk-row')),
+      groups=[].slice.call(document.querySelectorAll('.tk-group')),
+      empty=document.querySelector('[data-empty]');
+  function show(r){
+    tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t.dataset.role===r))});
+    rows.forEach(function(x){x.hidden=!(r==='all'||x.dataset.roles.split(' ').indexOf(r)>-1)});
+    var any=false;
+    groups.forEach(function(g){var v=g.querySelectorAll('.tk-row:not([hidden])').length>0;g.hidden=!v;any=any||v});
+    empty.hidden=any;
+    if(history.replaceState)history.replaceState(null,'',r==='all'?location.pathname:'#for-'+r);
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.role)})});
+  var m=location.hash.match(/^#(?:for|pack)-(\w+)/);if(m&&document.querySelector('.tk-tab[data-role="'+m[1]+'"]'))show(m[1]);
+
+  // look inside: the real pages and sheets of each tool
+  var dlg=document.querySelector('[data-dlg]'),img=dlg.querySelector('[data-dlg-img]'),
+      ttl=dlg.querySelector('[data-dlg-title]'),cnt=dlg.querySelector('[data-dlg-count]'),cap=dlg.querySelector('[data-dlg-cap]'),
+      pv=dlg.querySelector('[data-dlg-prev]'),nx=dlg.querySelector('[data-dlg-next]'),cur=null,idx=0,opener=null;
+  img.addEventListener('load',function(){img.classList.toggle('is-wide',img.naturalWidth>img.naturalHeight*1.2);img.parentNode.scrollLeft=0});
+  function draw(){var list=DATA.img[cur];var it=list[idx];img.src=it.src;img.alt=DATA.title[cur]+': '+it.cap;cap.textContent=it.cap;
+    cnt.textContent=list.length>1?(idx+1)+' / '+list.length:'';pv.disabled=idx===0;nx.disabled=idx===list.length-1;
+    pv.hidden=nx.hidden=list.length<2}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-peek]');if(!b)return;
+    cur=b.dataset.peek;idx=0;opener=b;ttl.textContent=DATA.title[cur];draw();
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+    (window.dataLayer=window.dataLayer||[]).push({event:'ToolkitPeek',item:cur});
+  });
+  pv.addEventListener('click',function(){if(idx>0){idx--;draw()}});
+  nx.addEventListener('click',function(){if(idx<DATA.img[cur].length-1){idx++;draw()}});
+  dlg.querySelector('[data-dlg-close]').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')pv.click();if(e.key==='ArrowRight')nx.click()});
+  dlg.addEventListener('close',function(){if(opener)opener.focus()});
 
   // anonymous download count: ToolkitDownload (never a "Lead"); no personal data
   document.addEventListener('click',function(e){
-    var a=e.target.closest('[data-item]'); if(!a)return;
-    var d={event:'ToolkitDownload',item:a.dataset.item};
+    var a=e.target.closest('[data-item]');if(!a)return;
+    var d={event:'ToolkitDownload',item:a.dataset.item,where:a.dataset.where};
     (window.dataLayer=window.dataLayer||[]).push(d);
     if(window.fbq)window.fbq('trackCustom','ToolkitDownload',{item:a.dataset.item});
   });
-
-  // gentle reveal
-  var els=document.querySelectorAll('.tk-reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(x){x.classList.add('is-in')});return}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('is-in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(x){io.observe(x)});
 })();
 </script>
 </body>

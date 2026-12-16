@@ -1,68 +1,87 @@
-"""Build index.html for the free BIR Toolkit page (technext.asia look).
+"""Build index.html for the free BIR Toolkit page (technext.asia look, "follow one sale" layout).
 
 Run: python build.py   (writes index.html next to this file)
-Item data lives in ITEMS; a tool goes live by giving it a "file" (or "href").
+ITEMS holds the 14 tools; FILES the downloads; PREVIEWS the real "look inside" images
+(made by _src/previews/make_previews.py); covers live in assets/img/cover/NN.webp.
 """
-import html, pathlib
+import html, json, pathlib, subprocess, warnings
+warnings.filterwarnings("ignore")
 
 BOOK = "https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content="
 SITE = "https://technext.asia/"
 ROOT = pathlib.Path(__file__).parent
 FACTS_AS_OF = "16 December 2026"
 
-PACKS = [  # key, label, who
-    ("accountant", "Accountant"),
-    ("owner", "Owner"),
-    ("finance", "Finance team"),
-    ("seller", "Online seller"),
-    ("firm", "Accounting firm"),
+ROLES = [("owner", "Owners"), ("accountant", "Accountants"), ("finance", "Finance teams"),
+         ("seller", "Online sellers"), ("firm", "Accounting firms")]
+
+# where in the life of one sale each group helps (library order)
+GROUPS = [
+    ("invoice", "Before and at the invoice", "Know if e-invoicing covers you, pick a provider and fix customer records before they reach an invoice."),
+    ("books", "In the books", "What a clean set of books and BIR reports looks like, and the words you will meet on the way."),
+    ("close", "At month-end", "Close and lock each month so the numbers behind every report stop moving."),
+    ("quarter", "At the quarter: 2307, SAWT and payouts", "Tie the tax your customers withheld to your SAWT, and your marketplace payouts to your sales."),
+    ("firm", "For accounting firms", "Ready-made material to brief clients, and the full session behind the toolkit."),
 ]
 
-# no, slug, title, line, formats, for, packs, files (from FILES; ready when every path exists)
+# no, slug, title, line, group, roles, kind (Guide|Workbook|Online tool|Video|Kit)
 ITEMS = [
-    ("05", "cas-sample-reports", "BIR CAS Sample Reports Pack",
-     "Books of accounts, 2307, SLSP and SAWT, each annotated so you can see what the BIR looks for. Sample data only.",
-     ["PDF"], "Accountants", ["accountant", "firm"], []),
-    ("06", "2307-sawt-tie-out", "2307 vs SAWT Tie-out Workbook",
-     "Match the certificates you received against your SAWT and see which ones are still missing, per customer.",
-     ["Excel"], "Accountants", ["accountant", "firm"], []),
-    ("01", "field-guide", "BIR E-Invoicing Field Guide",
-     "Who is covered, common myths, 8 checks on your system and the questions to ask e-invoicing providers. 9 pages.",
-     ["PDF"], "Owners, finance teams", ["owner", "seller"], []),
     ("02", "coverage-self-check", "Coverage Self-Check",
-     "A few yes or no questions. You get Likely covered, Likely exempt or Not sure, then confirm with your RDO in writing.",
-     ["HTML"], "Owners, online sellers", ["owner", "seller"], []),
-    ("10", "bir-terms", "BIR Terms in Plain English",
-     "CAS, CBA, EIS, ESP, 2307, SLSP, SAWT and more, each explained in one or two plain sentences.",
-     ["HTML", "PDF"], "Everyone", ["accountant", "firm"], []),
-    ("03", "8-check-tracker", "8-Check Team Tracker",
-     "One row per check, with an owner, a status and a due date, so the whole team can see what is left.",
-     ["Excel"], "Finance teams", ["finance"], []),
+     "Four questions, about a minute. You get Likely covered, Likely exempt or Not sure, then confirm with your RDO.",
+     "invoice", ["owner", "seller"], "Online tool"),
+    ("01", "field-guide", "BIR E-Invoicing Field Guide",
+     "Who is likely covered, four myths, 8 checks on your system and 7 questions to ask any provider.",
+     "invoice", ["owner", "seller", "finance"], "Guide"),
     ("04", "master-data-clean-up", "Customer Master Data Clean-up",
-     "Flags wrong TINs, missing branch codes, incomplete addresses and duplicate customers before they reach an invoice.",
-     ["Excel"], "Finance staff", ["finance"], []),
-    ("07", "month-end-close", "Month-End Close Checklist",
-     "The close and lock steps in order, from bank reconciliation to locking the period.",
-     ["PDF", "Excel"], "Finance teams", ["accountant", "finance"], []),
-    ("08", "marketplace-payout-recon", "Marketplace Payout Recon",
-     "Reconcile Shopee, Lazada and TikTok Shop payouts: fees, vouchers and withheld tax against your sales.",
-     ["Excel"], "Online sellers", ["seller"], []),
+     "Flags missing or badly formatted TINs, missing branch codes, thin addresses and duplicates across up to 500 customers.",
+     "invoice", ["finance", "accountant"], "Workbook"),
     ("09", "provider-quote-comparison", "Provider Quote Comparison",
-     "Put up to 3 quotes side by side against the same 7 questions before you choose a provider.",
-     ["Excel"], "Owners", ["owner"], []),
+     "Score up to three e-invoicing quotes against the same seven questions before you sign anything.",
+     "invoice", ["owner"], "Workbook"),
+    ("03", "8-check-tracker", "8-Check Team Tracker",
+     "The 8 checks as a team sheet: an owner, a status and a due date per check, with overdue flags.",
+     "invoice", ["finance"], "Workbook"),
     ("11", "e-invoicing-in-3-minutes", "E-invoicing in 3 minutes",
      "Three short videos: what changes, who is covered and what to check first.",
-     ["Video"], "Owners", ["owner"], []),
+     "invoice", ["owner"], "Video"),
+    ("05", "cas-sample-reports", "BIR CAS Sample Reports Pack",
+     "Annotated sample journals, ledger, 2307 data, SLSP and SAWT, with what to check on every page.",
+     "books", ["accountant", "firm"], "Guide"),
     ("12", "walkthrough-one-sale", "Walkthrough: one sale to BIR outputs",
-     "About 6 minutes following one sale from the invoice to the books, the 2307, the SAWT and the SLSP. Sample data.",
-     ["Video"], "Finance teams", ["finance"], []),
-    ("13", "masterclass", "Masterclass: BIR CAS and e-invoicing from one set of books",
-     "The 30-minute session as slides and a full speaker script. The recording follows.",
-     ["PDF"], "Finance teams, accounting firms", ["firm"], []),
+     "One sale followed from the invoice to the books, the 2307, the SAWT and the SLSP.",
+     "books", ["finance", "accountant"], "Video"),
+    ("10", "bir-terms", "BIR Terms in Plain English",
+     "38 terms, from 2306 to TIN, each in one or two plain sentences. Searchable online.",
+     "books", ["accountant", "firm", "owner"], "Guide"),
+    ("07", "month-end-close", "Month-End Close Checklist",
+     "Ten close steps in order, from bank reconciliation to locking the period, with a year view and a close log.",
+     "close", ["accountant", "finance"], "Workbook"),
+    ("06", "2307-sawt-tie-out", "2307 vs SAWT Tie-out",
+     "Match the 2307s you received against your SAWT, per customer and quarter, and list the missing certificates.",
+     "quarter", ["accountant", "firm", "finance"], "Workbook"),
+    ("08", "marketplace-payout-recon", "Marketplace Payout Recon",
+     "Reconcile each platform's payouts against gross sales, fees, vouchers and bank deposits, month by month.",
+     "quarter", ["seller"], "Workbook"),
     ("14", "accounting-firm-client-kit", "Accounting Firm Client Kit",
      "A briefing PDF, a ready client email and the self-check link, for firms to send to their clients.",
-     ["PDF", "Email"], "Accounting firms", ["firm"], []),
+     "firm", ["firm"], "Kit"),
+    ("13", "masterclass", "Masterclass: BIR CAS and e-invoicing from one set of books",
+     "The 30-minute session as slides and the full speaker script. The recording follows.",
+     "firm", ["firm", "finance"], "Guide"),
 ]
+
+# the three most useful, shown large first (demand audit 17 Dec 2026)
+FEATURED = {
+    "06": ["Paste the 2307s you received and your SAWT lines",
+           "Each customer and quarter shows Matched, Amount differs, Missing certificate or Not in SAWT",
+           "A chase list of the certificates still missing"],
+    "05": ["Sales, purchase and general journals, and the general ledger",
+           "2307 data, the SLSP sales side and the SAWT, each annotated",
+           "A short What to check list on every page"],
+    "02": ["Four yes or no questions",
+           "Likely covered, Likely exempt or Not sure, with the reason",
+           "Nothing is sent anywhere, and there is no form"],
+}
 
 F = "assets/files/"
 FILES = {  # (label, path); first = main button
@@ -83,102 +102,192 @@ FILES = {  # (label, path); first = main button
     "13": [("Slides PDF", F + "13-technext-masterclass-slides.pdf"), ("Speaker script", F + "13-technext-masterclass-script.pdf")],
     "14": [("Download the kit (ZIP)", F + "14-technext-accounting-firm-client-kit.zip"), ("Briefing PDF", F + "14-technext-accounting-firm-client-briefing.pdf")],
 }
-ITEMS = [it[:7] + (FILES[it[0]],) for it in ITEMS]
 
-# tools our BIR Compliance Expert has checked; the rest show "Draft, expert check pending"
-REVIEWED = set()
-
-ARROW = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>')
-CAL = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-       'stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4H3z" fill="currentColor" '
-       'fill-opacity=".2" stroke="none"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>')
-DL = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-      'stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>')
-PLAY = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
-CHECK = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-         'stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>')
-
-# one format icon per main format (bare line icons, no tiles)
-FMT_ICON = {
-    "PDF": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/>',
-    "Excel": '<rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
-    "HTML": '<rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m9 10-2 2 2 2M15 10l2 2-2 2"/>',
-    "Video": '<rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+PV = "assets/img/pv/"
+PREVIEWS = {  # real look-inside images: (path, caption)
+    "01": [(PV + "01-p1.webp", "Cover"), (PV + "01-p5.webp", "8 checks on your system")],
+    "02": [(PV + "02-tool.webp", "The first question")],
+    "03": [(PV + "03-sheet.webp", "Tracker sheet, sample data")],
+    "04": [(PV + "04-sheet.webp", "Customers sheet with its checks, sample data")],
+    "05": [(PV + "05-p3.webp", "Sales journal, annotated"), (PV + "05-p7.webp", "2307 data"), (PV + "05-p1.webp", "Cover")],
+    "06": [(PV + "06-sheet.webp", "Tie-out sheet, recalculated with the sample data")],
+    "07": [(PV + "07-p1.webp", "Checklist, page 1"), (PV + "07-xlsx-sheet.webp", "Close log in the Excel version")],
+    "08": [(PV + "08-sheet.webp", "Recon sheet, sample data")],
+    "09": [(PV + "09-sheet.webp", "Compare sheet, sample quotes")],
+    "10": [(PV + "10-tool.webp", "Online glossary"), (PV + "10-p1.webp", "PDF version")],
+    "12": [(PV + "12-frame.webp", "A frame from the video")],
+    "13": [(PV + "13-p1.webp", "Slide 1"), (PV + "13-p11.webp", "One sale, traced end to end")],
+    "14": [(PV + "14-p1.webp", "Client briefing, page 1"), (PV + "14-p4.webp", "8 checks for the client")],
 }
 
-
-def ficon(fmt):
-    body = FMT_ICON.get(fmt, FMT_ICON["PDF"])
-    return ('<svg class="ic tk-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{body}</svg>')
+# tools our BIR Compliance Expert has checked; until then the page carries one review note
+REVIEWED = set()
 
 
-def ready(it):
-    return all((ROOT / p).exists() for _, p in it[7])
+def ic(paths, fill=False, sw=2):
+    return (f'<svg class="ic" viewBox="0 0 24 24" fill="{"currentColor" if fill else "none"}" stroke="{"none" if fill else "currentColor"}" '
+            f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>')
 
 
-def link(no, slug, label, p, primary):
+ARROW = ic('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>')
+DOWN = ic('<path d="M12 4v14"/><path d="m6 12 6 6 6-6"/>')
+DL = ic('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>')
+PLAY = ic('<path d="M8 5v14l11-7z"/>', fill=True)
+EYE = ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')
+CAL = ic('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>')
+CHECK = ic('<path d="M20 6 9 17l-5-5"/>')
+CLOSE = ic('<path d="M18 6 6 18M6 6l12 12"/>')
+PREV = ic('<path d="m15 18-6-6 6-6"/>')
+NEXT = ic('<path d="m9 18 6-6-6-6"/>')
+
+
+def human(n):
+    return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{max(1, round(n / 1024))} KB"
+
+
+def meta(no):
+    """Honest facts about the main file: pages, sheets, minutes, size."""
+    files = FILES[no]
+    p = ROOT / files[0][1]
+    bits = []
+    try:
+        if p.suffix == ".pdf":
+            import pymupdf
+            bits.append(f"PDF · {len(pymupdf.open(p))} pages")
+        elif p.suffix == ".xlsx":
+            import openpyxl
+            n = len(openpyxl.load_workbook(p, read_only=True).sheetnames)
+            bits.append(f"Excel · {n} sheets")
+        elif p.suffix == ".mp4":
+            tot = 0.0
+            for _, q in files:
+                out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ROOT / q)],
+                                     capture_output=True, text=True).stdout.strip()
+                tot += float(out or 0)
+            mins = round(tot / 60)
+            bits.append(f"Video · {len(files)} clips · {mins} min" if len(files) > 1 else f"Video · {mins} min")
+        elif p.suffix == ".html":
+            bits.append("Online · opens in your browser")
+        elif p.suffix == ".zip":
+            bits.append("ZIP · PDF + email")
+    except Exception:
+        pass
+    if p.suffix in (".pdf", ".xlsx", ".zip"):
+        bits.append(human(p.stat().st_size))
+    if no == "07":
+        bits[0] = bits[0].replace("PDF", "PDF + Excel")
+    if no == "10":
+        bits = ["Online + PDF · 38 terms"]
+    return " · ".join(bits)
+
+
+def link(no, slug, label, p, primary, where):
     e = html.escape
-    is_page, is_vid = p.endswith(".html"), p.endswith(".mp4")
-    attrs = ' target="_blank" rel="noopener"' if (is_page or is_vid) else ' download'
-    icon = ARROW if is_page else (PLAY if is_vid else DL)
+    page, vid = p.endswith(".html"), p.endswith(".mp4")
+    attrs = ' target="_blank" rel="noopener"' if (page or vid) else ' download'
+    icon = ARROW if page else (PLAY if vid else DL)
     cls = "btn btn-primary tk-get" if primary else "tk-alt"
-    return f'<a class="{cls}" href="{p}"{attrs} data-item="{no}-{slug}">{e(label)} {icon}</a>'
+    return f'<a class="{cls}" href="{p}"{attrs} data-item="{no}-{slug}" data-where="{where}">{e(label)} {icon}</a>'
 
 
-def card(i, it):
-    no, slug, title, line, fmts, who, packs, files = it
+def actions(it, where):
+    no, slug = it[0], it[1]
+    files = FILES[no]
+    out = link(no, slug, files[0][0], files[0][1], True, where)
+    alts = "".join(link(no, slug, l, p, False, where) for l, p in files[1:])
+    if no in PREVIEWS:
+        alts += f'<button type="button" class="tk-alt tk-peek" data-peek="{no}">{EYE}Look inside</button>'
+    return out + (f'<span class="tk-alts">{alts}</span>' if alts else "")
+
+
+def cover(no, cls, eager=False):
+    lazy = "" if eager else 'loading="lazy" '
+    return (f'<img class="{cls}" src="assets/img/cover/{no}.webp" alt="" width="1600" height="1000" '
+            f'{lazy}decoding="async">')
+
+
+def featured_html(items):
     e = html.escape
-    tags = "".join(f'<li>{e(x)}</li>' for x in fmts)
-    ok = ready(it)
-    if ok:
-        status = ('<span class="tk-st tk-st--ok">' + CHECK + 'Ready</span>' if no in REVIEWED
-                  else '<span class="tk-st tk-st--draft">Draft, expert check pending</span>')
-        act = link(no, slug, files[0][0], files[0][1], True)
-        if len(files) > 1:
-            act += '<span class="tk-alts">' + "".join(link(no, slug, l, p, False) for l, p in files[1:]) + '</span>'
-    else:
-        status = '<span class="tk-st">Coming soon</span>'
-        act = ''
+    out = []
+    for i, no in enumerate(FEATURED):
+        it = next(x for x in items if x[0] == no)
+        pts = "".join(f"<li>{CHECK}<span>{e(t)}</span></li>" for t in FEATURED[no])
+        out.append(f'''
+      <article class="tk-feat{' tk-feat--wide' if i == 0 else ''}" id="tool-{no}">
+        <div class="tk-feat-art">{cover(no, "tk-cov")}</div>
+        <div class="tk-feat-body">
+          <p class="tk-kind">{e(it[6])} · {e(meta(no))}</p>
+          <h3>{e(it[2])}</h3>
+          <p class="tk-line">{e(it[3])}</p>
+          <ul class="tk-pts">{pts}</ul>
+          <div class="tk-act">{actions(it, "featured")}</div>
+        </div>
+      </article>''')
+    return "".join(out)
+
+
+def row_html(it):
+    e = html.escape
+    no, slug, title, line, group, roles, kind = it
+    checked = '<span class="tk-ok">' + CHECK + 'Expert-checked</span>' if no in REVIEWED else ""
+    anchor = "" if no in FEATURED else f' id="tool-{no}"'
     return f'''
-        <li class="tk-card{' tk-card--ready' if ok else ''}" data-packs="{' '.join(packs)}" style="--i:{i}">
-          <div class="tk-card-top">{ficon(fmts[0])}<span class="tk-no">{no}</span>{status}</div>
-          <h3>{e(title)}</h3>
-          <p>{e(line)}</p>
-          <ul class="tk-tags" aria-label="Formats">{tags}</ul>
-          <p class="tk-for"><span>For</span> {e(who)}</p>
-          <div class="tk-card-act">{act}
-            <a class="btn-link tk-talk" href="{BOOK}{no}-{slug}" target="_blank" rel="noopener" data-cta="toolkit_item_book">Talk to BIR Expert Adviser {ARROW}</a>
+        <li class="tk-row" data-roles="{' '.join(roles)}"{anchor}>
+          <div class="tk-row-art">{cover(no, "tk-thumb")}</div>
+          <div class="tk-row-body">
+            <p class="tk-kind">{e(kind)} · {e(meta(no))}{checked}</p>
+            <h4>{e(title)}</h4>
+            <p class="tk-line">{e(line)}</p>
+            <div class="tk-act">{actions(it, "library")}</div>
           </div>
         </li>'''
 
 
+def library_html(items):
+    e = html.escape
+    out = []
+    for key, title, sub in GROUPS:
+        rows = [it for it in items if it[4] == key]
+        body = "".join(row_html(it) for it in rows)
+        out.append(f'''
+      <section class="tk-group" data-group="{key}" aria-labelledby="g-{key}">
+        <header class="tk-group-head"><h3 id="g-{key}">{e(title)}</h3><p>{e(sub)}</p></header>
+        <ul class="tk-rows">{body}
+        </ul>
+      </section>''')
+    return "".join(out)
+
+
 def build():
     e = html.escape
-    nready = sum(1 for it in ITEMS if ready(it))
-    tabs = ['<button type="button" class="tk-tab" aria-pressed="true" data-pack="all">All 14</button>']
-    for k, label in PACKS:
-        n = sum(1 for it in ITEMS if k in it[6])
-        tabs.append(f'<button type="button" class="tk-tab" aria-pressed="false" data-pack="{k}">{e(label)} <span>{n}</span></button>')
-    order = sorted(ITEMS, key=lambda it: not ready(it))  # ready tools first, then plan order
-    cards = "".join(card(i, it) for i, it in enumerate(order))
-
+    items = ITEMS
+    tabs = [f'<button type="button" class="tk-tab" aria-pressed="true" data-role="all">Everything <span>{len(items)}</span></button>']
+    for k, label in ROLES:
+        n = sum(1 for it in items if k in it[5])
+        tabs.append(f'<button type="button" class="tk-tab" aria-pressed="false" data-role="{k}">{e(label)} <span>{n}</span></button>')
+    peek = {no: [{"src": s, "cap": c} for s, c in v] for no, v in PREVIEWS.items()}
+    titles = {it[0]: it[2] for it in items}
+    review = ("" if len(REVIEWED) == len(items) else
+              "Every tool is in its final check by our BIR Compliance Expert. Facts as of " + FACTS_AS_OF + ".")
     page = TEMPLATE
     for k, v in {
-        "{{BOOK}}": BOOK, "{{SITE}}": SITE, "{{ARROW}}": ARROW, "{{CAL}}": CAL, "{{DL}}": DL, "{{CHECK}}": CHECK,
-        "{{TABS}}": "\n          ".join(tabs), "{{CARDS}}": cards, "{{READY}}": ("All 14 are ready to use." if nready == 14 else f"{nready} of 14 are ready today; the rest are being prepared."),
-        "{{FACTS}}": FACTS_AS_OF, "{{PDF_ICON}}": ficon("PDF"), "{{XLS_ICON}}": ficon("Excel"),
-        "{{HTML_ICON}}": ficon("HTML"), "{{VID_ICON}}": ficon("Video"),
+        "{{BOOK}}": BOOK, "{{SITE}}": SITE, "{{ARROW}}": ARROW, "{{DOWN}}": DOWN, "{{CAL}}": CAL, "{{CHECK}}": CHECK,
+        "{{CLOSE}}": CLOSE, "{{PREV}}": PREV, "{{NEXT}}": NEXT, "{{PLAY}}": PLAY,
+        "{{TABS}}": "\n        ".join(tabs), "{{FEATURED}}": featured_html(items), "{{LIBRARY}}": library_html(items),
+        "{{FACTS}}": FACTS_AS_OF, "{{REVIEW}}": review, "{{COUNT}}": str(len(items)),
+        "{{PEEK_JSON}}": json.dumps({"img": peek, "title": titles}),
     }.items():
         page = page.replace(k, v)
     assert "{{" not in page, page[page.find("{{"):page.find("{{") + 40]
-    out = pathlib.Path(__file__).with_name("index.html")
+    out = ROOT / "index.html"
     out.write_text(page, encoding="utf-8")
-    print("wrote", out, len(page), "bytes,", len(ITEMS), "items,", nready, "ready")
+    missing = [p for v in FILES.values() for _, p in v if not (ROOT / p).exists()]
+    missing += [p for v in PREVIEWS.values() for p, _ in v if not (ROOT / p).exists()]
+    missing += [f"assets/img/cover/{it[0]}.webp" for it in items if not (ROOT / f"assets/img/cover/{it[0]}.webp").exists()]
+    print("wrote", out, len(page), "bytes,", len(items), "items; missing:", missing or "none")
 
 
-TEMPLATE = pathlib.Path(__file__).with_name("template.html").read_text(encoding="utf-8")
+TEMPLATE = (ROOT / "template.html").read_text(encoding="utf-8")
 
 if __name__ == "__main__":
     build()
