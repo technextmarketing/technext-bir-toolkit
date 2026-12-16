@@ -1,1 +1,8 @@
 preview-*.png
+_audit_*.png
+_src/*/preview/
+_src/*/prof/
+__pycache__/
+~$*
+_src/
+SPEC-tools.md

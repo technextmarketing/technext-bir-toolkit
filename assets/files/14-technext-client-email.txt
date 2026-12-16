@@ -1,0 +1,28 @@
+Subject: BIR e-invoicing: are you covered? A short guide and a 1-minute check
+
+Dear [Client name],
+
+The BIR has set 31 December 2026 as the e-invoicing (EIS) deadline for covered taxpayers. Not every business is covered, so the first step is to find out which group you are in.
+
+We have attached a short briefing (5 pages) that explains:
+- who is likely covered, and who is exempt
+- four common myths, such as "the BIR accredits accounting software"
+- 8 checks on your accounting system
+- what we will ask you for
+
+To see where you stand, you can answer four quick questions here. Nothing is sent anywhere:
+https://technextmarketing.github.io/technext-bir-toolkit/tools/02-coverage-self-check.html
+
+Briefing (PDF):
+https://technextmarketing.github.io/technext-bir-toolkit/assets/files/14-technext-accounting-firm-client-briefing.pdf
+
+The self-check gives a likely answer only. We will confirm your status with you, and we suggest you also ask your RDO to confirm it in writing and keep the reply on file.
+
+Please reply to this email if you would like us to go through it with you.
+
+Kind regards,
+[Your name]
+[Firm name]
+
+--
+The briefing and self-check are free resources from TechNext (technext.asia). TechNext is not affiliated with, accredited by or acting for the BIR or any government agency. General information, not tax or legal advice.

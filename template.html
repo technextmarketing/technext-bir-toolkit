@@ -84,6 +84,7 @@ main > section{content-visibility:visible!important}
 .tk-no{font:700 .8rem/1 var(--font-display);color:var(--muted);letter-spacing:.04em}
 .tk-st{margin-left:auto;font:600 .75rem/1 var(--font-body);color:var(--muted);background:var(--alt);border:1px solid var(--line);padding:6px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .tk-st svg{width:13px;height:13px}
+.tk-st--draft{color:var(--amber);background:var(--amber-050);border-color:transparent}
 .tk-st--ok{color:var(--ok);background:var(--ok-050);border-color:transparent}
 .tk-card h3{font:700 1.12rem/1.3 var(--font-display);color:var(--ink);margin:0 0 8px;letter-spacing:-.01em}
 .tk-card p{margin:0;color:var(--body);font-size:.95rem;line-height:1.55}
@@ -95,6 +96,10 @@ main > section{content-visibility:visible!important}
 .tk-get{min-height:44px}
 .tk-soon{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--line);color:var(--muted);font:600 .9rem/1 var(--font-body)}
 .tk-talk{font-size:.9rem}
+.tk-alts{display:flex;flex-wrap:wrap;gap:4px 16px;width:100%}
+.tk-alt{font:600 .88rem/1.2 var(--font-body);color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:8px 0}
+.tk-alt:hover{text-decoration:underline}
+.tk-alt .ic{width:15px;height:15px}
 
 /* steps + rules */
 .tk-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
@@ -196,7 +201,7 @@ main > section{content-visibility:visible!important}
       <div>
         <p class="tk-eyebrow">The library</p>
         <h2 class="tk-h2" id="tk-lib-h">Pick your pack, then <span class="hl">open what you need.</span></h2>
-        <p class="tk-lead">Each pack groups the tools for one kind of reader. {{READY}} of 14 is ready today; the rest is being prepared and checked by our BIR Compliance Expert.</p>
+        <p class="tk-lead">Each pack groups the tools for one kind of reader. {{READY}} Every tool is checked by our BIR Compliance Expert before release.</p>
       </div>
     </div>
     <div class="tk-tabs" role="group" aria-label="Filter by pack">
@@ -216,7 +221,7 @@ main > section{content-visibility:visible!important}
     </div></div>
     <ol class="tk-steps">
       <li class="tk-reveal" style="--i:0"><b>Pick a pack</b><p>Accountant, owner, finance team, online seller or accounting firm. Or browse all 14.</p></li>
-      <li class="tk-reveal" style="--i:1"><b>Open or download</b><p>No form and no email needed. Templates also come as a Google Sheets copy you can keep.</p></li>
+      <li class="tk-reveal" style="--i:1"><b>Open or download</b><p>No form and no email needed. Workbooks open in Excel or Google Sheets.</p></li>
       <li class="tk-reveal" style="--i:2"><b>Talk to an adviser when you are ready</b><p>Every tool ends with a link to a 15-minute call with our BIR Compliance Expert, on your own set-up.</p></li>
     </ol>
   </div>
