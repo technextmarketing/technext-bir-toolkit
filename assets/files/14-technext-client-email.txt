@@ -2,13 +2,13 @@ Subject: BIR e-invoicing: are you covered? A short guide and a 1-minute check
 
 Dear [Client name],
 
-The BIR has set 31 December 2026 as the e-invoicing (EIS) deadline for covered taxpayers. Not every business is covered, so the first step is to find out which group you are in.
+The BIR EIS (E-Invoicing) Deadline is 31 December 2026 for covered taxpayers. Not every business is covered, so the first step is to find out which group you are in.
 
-We have attached a short briefing (5 pages) that explains:
-- who is likely covered, and who is exempt
-- four common myths, such as "the BIR accredits accounting software"
-- 8 checks on your accounting system
-- what we will ask you for
+We have attached a short briefing (4 pages) that explains:
+- who is likely covered, and who is likely exempt
+- three checks most teams miss, and what to ask your provider
+- the RR 6-2026 note: where withholding applies, the invoice shows it as its own "Less: Withholding Tax" line
+- what to have ready
 
 To see where you stand, you can answer four quick questions here. Nothing is sent anywhere:
 https://technextmarketing.github.io/technext-bir-toolkit/tools/02-coverage-self-check.html
@@ -18,11 +18,17 @@ https://technextmarketing.github.io/technext-bir-toolkit/assets/files/14-technex
 
 The self-check gives a likely answer only. We will confirm your status with you, and we suggest you also ask your RDO to confirm it in writing and keep the reply on file.
 
-Please reply to this email if you would like us to go through it with you.
+Next step: speak to us.
+Your firm: name, contact, booking link
+[Firm name]
+[Contact: name, phone, email]
+[Booking link]
+
+Need a system set-up? Our BIR Compliance Expert can help: https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=file&utm_content=14
 
 Kind regards,
 [Your name]
 [Firm name]
 
 --
-The briefing and self-check are free resources from TechNext (technext.asia). TechNext is not affiliated with, accredited by or acting for the BIR or any government agency. General information, not tax or legal advice.
+The briefing and self-check are free resources from TechNext (technext.asia). TechNext Pte. Ltd. is not affiliated with, accredited by or acting for the BIR or any government agency. General information, not tax or legal advice: confirm with your accountant or RDO.

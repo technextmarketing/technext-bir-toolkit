@@ -10,7 +10,7 @@ warnings.filterwarnings("ignore")
 BOOK = "https://technext.odoo.com/appointment/2?utm_source=bir-toolkit&utm_medium=toolkit-page&utm_content="
 SITE = "https://technext.asia/"
 ROOT = pathlib.Path(__file__).parent
-FACTS_AS_OF = "16 December 2026"
+FACTS_AS_OF = "17 December 2026"
 
 ROLES = [("owner", "Owners"), ("accountant", "Accountants"), ("finance", "Finance teams"),
          ("seller", "Online sellers"), ("firm", "Accounting firms")]
@@ -21,7 +21,7 @@ GROUPS = [
     ("books", "In the books", "What a clean set of books and BIR reports looks like, and the words you will meet on the way."),
     ("close", "At month-end", "Close and lock each month so the numbers behind every report stop moving."),
     ("quarter", "At the quarter: 2307, SAWT and payouts", "Tie the tax your customers withheld to your SAWT, and your marketplace payouts to your sales."),
-    ("firm", "For accounting firms", "Ready-made material to brief clients, and the full session behind the toolkit."),
+    ("firm", "For accounting firms", "Ready-made material to brief your clients, with your firm as their first call."),
 ]
 
 # no, slug, title, line, group, roles, kind (Guide|Workbook|Online tool|Video|Kit)
@@ -35,23 +35,26 @@ ITEMS = [
     ("04", "master-data-clean-up", "Customer Master Data Clean-up",
      "Flags missing or badly formatted TINs, missing branch codes, thin addresses and duplicates across up to 500 customers.",
      "invoice", ["finance", "accountant"], "Workbook"),
-    ("09", "provider-quote-comparison", "Provider Quote Comparison",
-     "Score up to three e-invoicing quotes against the same seven questions before you sign anything.",
-     "invoice", ["owner"], "Workbook"),
-    ("03", "8-check-tracker", "8-Check Team Tracker",
-     "The 8 checks as a team sheet: an owner, a status and a due date per check, with overdue flags.",
-     "invoice", ["finance"], "Workbook"),
+    ("15", "withholding-line-checklist", "Withholding Line on Invoices Checklist",
+     "Since RR 6-2026, withholding shows as its own line on the invoice. A sample invoice and five checks before your next one.",
+     "invoice", ["owner", "accountant", "finance", "firm"], "Guide"),
+    ("03", "readiness-and-provider-workbook", "E-Invoicing Readiness and Provider Workbook",
+     "Track the 8 checks as a team, ask every provider the same 7 questions and score up to three quotes side by side.",
+     "invoice", ["owner", "finance"], "Workbook"),
     ("11", "e-invoicing-in-3-minutes", "E-invoicing in 3 minutes",
      "Three short videos: what changes, who is covered and what to check first.",
      "invoice", ["owner"], "Video"),
     ("05", "cas-sample-reports", "BIR CAS Sample Reports Pack",
      "Annotated sample journals, ledger, 2307 data, SLSP and SAWT, with what to check on every page.",
      "books", ["accountant", "firm"], "Guide"),
+    ("17", "books-registration-guide", "Books of Accounts Registration Guide",
+     "Manual, loose-leaf or computerized books: what to register through ORUS, and when, with a checklist.",
+     "books", ["owner", "accountant", "firm"], "Guide"),
     ("12", "walkthrough-one-sale", "Walkthrough: one sale to BIR outputs",
      "One sale followed from the invoice to the books, the 2307, the SAWT and the SLSP.",
      "books", ["finance", "accountant"], "Video"),
     ("10", "bir-terms", "BIR Terms in Plain English",
-     "38 terms, from 2306 to TIN, each in one or two plain sentences. Searchable online.",
+     "40 terms, from 2306 to TIN, each in one or two plain sentences. Searchable online.",
      "books", ["accountant", "firm", "owner"], "Guide"),
     ("07", "month-end-close", "Month-End Close Checklist",
      "Ten close steps in order, from bank reconciliation to locking the period, with a year view and a close log.",
@@ -59,15 +62,18 @@ ITEMS = [
     ("06", "2307-sawt-tie-out", "2307 vs SAWT Tie-out",
      "Match the 2307s you received against your SAWT, per customer and quarter, and list the missing certificates.",
      "quarter", ["accountant", "firm", "finance"], "Workbook"),
+    ("16", "2307-certificate-tracker", "2307 Certificate Tracker",
+     "Log every 2307 you expect, see what is still missing and for how long, with quarter totals ready for the tie-out.",
+     "quarter", ["accountant", "finance", "firm"], "Workbook"),
     ("08", "marketplace-payout-recon", "Marketplace Payout Recon",
      "Reconcile each platform's payouts against gross sales, fees, vouchers and bank deposits, month by month.",
      "quarter", ["seller"], "Workbook"),
+    ("18", "online-sellers-cta-ruling", "Online Sellers After the CTA Ruling",
+     "The court voided the marketplace withholding rules, but the ruling is not final. What to keep and what to ask your accountant.",
+     "quarter", ["seller", "owner"], "Guide"),
     ("14", "accounting-firm-client-kit", "Accounting Firm Client Kit",
      "A briefing PDF, a ready client email and the self-check link, for firms to send to their clients.",
      "firm", ["firm"], "Kit"),
-    ("13", "masterclass", "Masterclass: BIR CAS and e-invoicing from one set of books",
-     "The 30-minute session as slides and the full speaker script. The recording follows.",
-     "firm", ["firm", "finance"], "Guide"),
 ]
 
 # the three most useful, shown large first (demand audit 17 Dec 2026)
@@ -87,37 +93,41 @@ F = "assets/files/"
 FILES = {  # (label, path); first = main button
     "01": [("Download PDF", F + "01-technext-bir-e-invoicing-field-guide.pdf")],
     "02": [("Start the self-check", "tools/02-coverage-self-check.html")],
-    "03": [("Download Excel", F + "03-technext-8-check-team-tracker.xlsx")],
+    "03": [("Download Excel", F + "03-technext-e-invoicing-readiness-and-provider-workbook.xlsx")],
     "04": [("Download Excel", F + "04-technext-customer-master-data-clean-up.xlsx")],
     "05": [("Download PDF", F + "05-technext-bir-cas-sample-reports.pdf")],
     "06": [("Download Excel", F + "06-technext-2307-sawt-tie-out.xlsx")],
     "07": [("Download PDF", F + "07-technext-month-end-close-checklist.pdf"), ("Excel version", F + "07-technext-month-end-close-checklist.xlsx")],
     "08": [("Download Excel", F + "08-technext-marketplace-payout-recon.xlsx")],
-    "09": [("Download Excel", F + "09-technext-provider-quote-comparison.xlsx")],
     "10": [("Open online", "tools/10-bir-terms.html"), ("PDF version", F + "10-technext-bir-terms.pdf")],
     "11": [("Watch 1: What changes", F + "11-technext-e-invoicing-in-3-minutes-1-what-changes.mp4"),
            ("2: Who is covered", F + "11-technext-e-invoicing-in-3-minutes-2-who-is-covered.mp4"),
            ("3: What to check first", F + "11-technext-e-invoicing-in-3-minutes-3-what-to-check-first.mp4")],
     "12": [("Watch the video", F + "12-technext-walkthrough-one-sale-to-bir-outputs.mp4")],
-    "13": [("Slides PDF", F + "13-technext-masterclass-slides.pdf"), ("Speaker script", F + "13-technext-masterclass-script.pdf")],
     "14": [("Download the kit (ZIP)", F + "14-technext-accounting-firm-client-kit.zip"), ("Briefing PDF", F + "14-technext-accounting-firm-client-briefing.pdf")],
+    "15": [("Download PDF", F + "15-technext-withholding-line-on-invoices-checklist.pdf")],
+    "16": [("Download Excel", F + "16-technext-2307-certificate-tracker.xlsx")],
+    "17": [("Download PDF", F + "17-technext-books-of-accounts-registration-guide.pdf")],
+    "18": [("Download PDF", F + "18-technext-online-sellers-after-the-cta-ruling.pdf")],
 }
 
 PV = "assets/img/pv/"
 PREVIEWS = {  # real look-inside images: (path, caption)
     "01": [(PV + "01-p1.webp", "Cover"), (PV + "01-p5.webp", "8 checks on your system")],
     "02": [(PV + "02-tool.webp", "The first question")],
-    "03": [(PV + "03-sheet.webp", "Tracker sheet, sample data")],
+    "03": [(PV + "03-sheet.webp", "8 checks as a team tracker, sample data"), (PV + "03q-sheet.webp", "Three quotes compared, sample data")],
     "04": [(PV + "04-sheet.webp", "Customers sheet with its checks, sample data")],
-    "05": [(PV + "05-p3.webp", "Sales journal, annotated"), (PV + "05-p7.webp", "2307 data"), (PV + "05-p1.webp", "Cover")],
+    "05": [(PV + "05-p3.webp", "The sample invoice, with the withholding line"), (PV + "05-p4.webp", "Sales journal, annotated"), (PV + "05-p8.webp", "2307 data"), (PV + "05-p1.webp", "Cover")],
     "06": [(PV + "06-sheet.webp", "Tie-out sheet, recalculated with the sample data")],
     "07": [(PV + "07-p1.webp", "Checklist, page 1"), (PV + "07-xlsx-sheet.webp", "Close log in the Excel version")],
     "08": [(PV + "08-sheet.webp", "Recon sheet, sample data")],
-    "09": [(PV + "09-sheet.webp", "Compare sheet, sample quotes")],
     "10": [(PV + "10-tool.webp", "Online glossary"), (PV + "10-p1.webp", "PDF version")],
     "12": [(PV + "12-frame.webp", "A frame from the video")],
-    "13": [(PV + "13-p1.webp", "Slide 1"), (PV + "13-p11.webp", "One sale, traced end to end")],
-    "14": [(PV + "14-p1.webp", "Client briefing, page 1"), (PV + "14-p4.webp", "8 checks for the client")],
+    "14": [(PV + "14-p1.webp", "Client briefing, with your firm's details"), (PV + "14-p3.webp", "Three checks and the RR 6-2026 note")],
+    "15": [(PV + "15-p1.webp", "What changed on invoices"), (PV + "15-p2.webp", "The sample invoice with the new line")],
+    "16": [(PV + "16-sheet.webp", "2307 log, sample data"), (PV + "16-summary.webp", "Quarter summary for the tie-out")],
+    "17": [(PV + "17-p1.webp", "The three kinds of books"), (PV + "17-p3.webp", "ORUS in five steps")],
+    "18": [(PV + "18-p1.webp", "What the court decided"), (PV + "18-p2.webp", "What to do now")],
 }
 
 # tools our BIR Compliance Expert has checked; until then the page carries one review note
@@ -177,7 +187,7 @@ def meta(no):
     if no == "07":
         bits[0] = bits[0].replace("PDF", "PDF + Excel")
     if no == "10":
-        bits = ["Online + PDF · 38 terms"]
+        bits = ["Online + PDF · 40 terms"]
     return " · ".join(bits)
 
 

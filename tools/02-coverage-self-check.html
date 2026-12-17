@@ -96,7 +96,7 @@ main > section{content-visibility:visible!important}
 </main>
 
 <footer class="footer">
-  <p class="container sc-foot" style="padding-top:8px">Facts as of 16 December 2026 &middot; Sample data only &middot; Checked by our BIR Compliance Expert before release<br>TechNext is not affiliated with, accredited by or acting for the BIR or any government agency. General information, not tax or legal advice: confirm with your accountant or RDO.</p>
+  <p class="container sc-foot" style="padding-top:8px">Facts as of 17 December 2026. Checked by our BIR Compliance Expert before release.<br>TechNext is not affiliated with, accredited by or acting for the BIR or any government agency. General information, not tax or legal advice: confirm with your accountant or RDO.</p>
   <div class="container footer-inner"><span>&copy; 2026 TechNext Pte. Ltd. All rights reserved.</span></div>
 </footer>
 
@@ -109,7 +109,7 @@ main > section{content-visibility:visible!important}
      y:'You are classed as a Large Taxpayer.',u:'You are not sure whether you are classed as a Large Taxpayer.',covered:true},
     {k:'online',t:'Do you sell online?',h:'For example an e-commerce shop or any internet seller, including through marketplaces.',
      y:'You sell online (e-commerce or internet seller).',u:'You are not sure whether your online sales count.',covered:true},
-    {k:'micro',t:'Is your gross sales below ₱3 million a year?',h:'This is the micro taxpayer line, as classed under RR 8-2024.',
+    {k:'micro',t:'Are your gross sales below ₱3 million a year?',h:'This is the micro taxpayer line, as classed under RR 8-2024.',
      y:'Your gross sales are below ₱3 million a year (micro taxpayer).',u:'You are not sure whether you are a micro taxpayer.',covered:false}
   ];
   var i=0,A=[];
@@ -131,7 +131,7 @@ main > section{content-visibility:visible!important}
     var cy=[],cu=[],my=A[3]==='yes',mu=A[3]==='unsure',why=[];
     for(var n=0;n<3;n++){if(A[n]==='yes')cy.push(n);else if(A[n]==='unsure')cu.push(n)}
     var r,title,sub,cls;
-    if(cy.length&&!my){r='covered'}
+    if(cy.length&&!my&&!mu){r='covered'}
     else if(cy.length&&(my||mu)){r='unsure'}
     else if(my&&!cu.length){r='exempt'}
     else{r='unsure'}
